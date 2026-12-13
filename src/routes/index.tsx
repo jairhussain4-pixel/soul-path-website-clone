@@ -3,14 +3,17 @@ import { useEffect, useLayoutEffect, useState, type CSSProperties, type MouseEve
 
 import { buildCheckoutUrl, CHECKOUT_LINKS, LEGAL_CONFIG } from "@/config/offer";
 import {
-  CAPAS_NEUTRAS,
   CICLOS_ENCONTROS,
+  DEMOS_FAIXA_2,
+  DEMOS_FAIXA_3,
+  ENCONTRO_1_PAGINAS,
   FAQ_ITENS,
-  GUIA_PAGINAS_NEUTRAS,
+  GUIA_PAGINAS,
   HERO_VARIANT_STORAGE_KEY,
   HERO_VARIANTS,
   normalizeHeroVariant,
   PARTES_ENCONTRO,
+  type CarouselImage,
   type HeroVariant,
 } from "@/data/landing-data";
 
@@ -96,22 +99,30 @@ function CicloDetails({
   );
 }
 
-function NeutralBox({
-  title,
-  subtitle,
-  aspectRatio,
-  light = false,
-}: {
-  title: string;
-  subtitle?: string;
-  aspectRatio: string;
-  light?: boolean;
+function WebpPicture({
+  src,
+  alt,
+  width,
+  height,
+  loading = "lazy",
+  fetchPriority,
+}: CarouselImage & {
+  loading?: "eager" | "lazy";
+  fetchPriority?: "high" | "low" | "auto";
 }) {
   return (
-    <div className={light ? "ph ph-light" : "ph"} style={{ aspectRatio }}>
-      <span className="ph-t">{title}</span>
-      {subtitle && <span className="ph-sub">{subtitle}</span>}
-    </div>
+    <picture>
+      <source srcSet={src} type="image/webp" />
+      <img
+        alt={alt}
+        decoding="async"
+        fetchPriority={fetchPriority}
+        height={height}
+        loading={loading}
+        src={src}
+        width={width}
+      />
+    </picture>
   );
 }
 
@@ -168,7 +179,7 @@ function Index() {
   useEffect(() => {
     const doc = document;
     const root = doc.documentElement;
-    const reduceMotion =
+    const reduzirMovimento =
       window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const planos = doc.getElementById("planos");
     const topo = doc.getElementById("topo");
@@ -180,10 +191,11 @@ function Index() {
 
     const cleanups: Array<() => void> = [];
 
-    // Carrosséis contínuos no mesmo formato do original
-    if (!reduceMotion) {
+    // Carrosséis de imagens (idêntico ao comportamento original)
+    if (!reduzirMovimento) {
       const faixas = doc.querySelectorAll<HTMLElement>("[data-mq]");
       faixas.forEach((faixa) => {
+        if (faixa.classList.contains("on")) return;
         const trilho = faixa.firstElementChild;
         if (!trilho) return;
         const itens = Array.from(trilho.children);
@@ -200,6 +212,9 @@ function Index() {
             const clone = item.cloneNode(true) as Element;
             clone.setAttribute("aria-hidden", "true");
             clone.setAttribute("data-mq-clone", "true");
+            clone.querySelectorAll("img").forEach((img) => {
+              img.alt = "";
+            });
             trilho.appendChild(clone);
             clonedNodes.push(clone);
           });
@@ -221,6 +236,24 @@ function Index() {
           clonedNodes.forEach((node) => node.remove());
         });
       });
+
+      if ("IntersectionObserver" in window) {
+        const obsImg = new IntersectionObserver(
+          (entradas) => {
+            entradas.forEach((entrada) => {
+              if (entrada.isIntersecting) {
+                obsImg.unobserve(entrada.target);
+                entrada.target.querySelectorAll("img").forEach((img) => {
+                  img.loading = "eager";
+                });
+              }
+            });
+          },
+          { rootMargin: "600px 0px" },
+        );
+        faixas.forEach((faixa) => obsImg.observe(faixa));
+        cleanups.push(() => obsImg.disconnect());
+      }
 
       const soltar = () => {
         faixas.forEach((faixa) => faixa.classList.remove("hold"));
@@ -258,7 +291,7 @@ function Index() {
         cleanups.push(() => obsPlanos.disconnect());
       }
 
-      if (!reduceMotion) {
+      if (!reduzirMovimento) {
         const obsRv = new IntersectionObserver(
           (entradas) => {
             entradas.forEach((entrada) => {
@@ -312,14 +345,13 @@ function Index() {
               </h1>
             </div>
             <div className="hero-i">
-              <img
-                alt="52 Encontros com Jesus para Homens: livro, tablet, celular e fichas impressas do Método da Gaveta"
-                decoding="async"
+              <WebpPicture
+                alt="Livro 52 Encontros com Jesus para Homens, páginas dos encontros, tablet, celular e a gaveta com o Diário da Gaveta"
                 fetchPriority="high"
-                height={576}
+                height={670}
                 loading="eager"
-                src="/52-encontros-mockup-hero.jpg"
-                width={1024}
+                src="/images/52-encontros-mockup-hero.webp"
+                width={1200}
               />
             </div>
             <ul className="chk cards">
@@ -331,148 +363,41 @@ function Index() {
           </div>
         </section>
 
-        {/* Secção 1: Veja por dentro (Encontro 1 em HTML/CSS + capas neutras + tabela) */}
+        {/* Secção 1: Veja por dentro (3 carrosséis infinitos + tabela) */}
         <section className="sec bge cv" id="d2">
           <div className="wrap">
             <h2>Veja por dentro um dos encontros que você vai receber</h2>
             <p className="ctr nar">
               Este é o <strong>Encontro 1: O Pai que Corre ao Encontro</strong> (Lucas 15:11-24),
-              página por parte. Os 52 seguem o mesmo padrão.
+              página por página. Os 52 seguem o mesmo padrão.
             </p>
+          </div>
 
-            <div className="sample-grid">
-              <article className="sample-card">
-                <span className="sample-badge">Página 1 · A Cena</span>
-                <h3>Encontro 1 — O Pai que Corre ao Encontro</h3>
-                <p className="sample-meta">Referência: Lucas 15:11-24 · cerca de 7 minutos</p>
-
-                <div className="sample-block">
-                  <h4>Antes de começar (30 segundos)</h4>
-                  <p>
-                    Sente-se onde costuma terminar o dia. Se estiver sozinho, ótimo. Se estiver
-                    acompanhado, escolha quem lê a cena em voz alta.
-                  </p>
-                  <p className="sample-note-box">
-                    <strong>Passo 0 (o único obrigatório):</strong> abra uma gaveta e deixe o celular
-                    lá dentro, com o som desligado. A gaveta fica fechada até de manhã.
-                  </p>
-                </div>
-
-                <div className="sample-block">
-                  <h4>1. Abra a cena (3 minutos)</h4>
-                  <p>
-                    Jesus contava histórias para quem queria entender como Deus é. Esta é uma delas.
-                  </p>
-                  <p>
-                    Um pai tinha dois filhos. O mais novo chegou um dia e disse: &quot;Pai, eu
-                    quero a minha parte agora.&quot; Mesmo sendo um pedido duro, o pai dividiu o que
-                    tinha, e o filho partiu.
-                  </p>
-                  <p>
-                    Longe de casa, gastou tudo e acabou cuidando de porcos para ter o que comer. Foi
-                    ali que ele &quot;caiu em si&quot; e pegou a estrada de volta ensaiando pedir
-                    para ser aceito como empregado.
-                  </p>
-                  <p>
-                    Quando o filho ainda estava <strong>longe</strong>, o pai o viu. Teve compaixão,
-                    saiu <strong>correndo</strong>, abraçou e beijou o filho. Nem esperou o final
-                    do discurso: mandou trazer a melhor roupa, um anel, sandálias e preparar uma
-                    festa.
-                  </p>
-                </div>
-              </article>
-
-              <article className="sample-card">
-                <span className="sample-badge">Página 2 · Pergunta + Oração</span>
-                <h3>2. Fale e Ore</h3>
-                <p className="sample-meta">Em voz alta ou em silêncio · cerca de 2 minutos</p>
-
-                <div className="sample-block">
-                  <h4>Uma frase para guardar</h4>
-                  <blockquote className="sample-quote">
-                    &ldquo;Quando ele ainda estava longe, o pai o viu e correu.&rdquo; (Lucas
-                    15:20, em palavras próprias)
-                  </blockquote>
-                </div>
-
-                <div className="sample-block">
-                  <h4>Uma pergunta (escolha a sua)</h4>
-                  <ul className="sample-list">
-                    <li>
-                      <strong>Se estiver sozinho:</strong> Em que parte da minha casa e da minha
-                      noite eu estive perto de todo mundo e, mesmo assim, longe?
-                    </li>
-                    <li>
-                      <strong>Se estiver a dois:</strong> O que você gostaria que a nossa noite de
-                      quarta tivesse mais, e o que eu posso fazer esta semana para isso?
-                    </li>
-                  </ul>
-                </div>
-
-                <div className="sample-block">
-                  <h4>Oração escrita (sozinho ou a dois, linha por linha)</h4>
-                  <blockquote className="sample-prayer">
-                    Pai, obrigado porque o Senhor não cruza os braços esperando eu me explicar.
-                    Obrigado por me ver ainda de longe e vir ao meu encontro. Hoje eu quero voltar
-                    para casa de verdade: para a minha casa, para as pessoas que estão perto de mim
-                    e para o Senhor. Me ajuda a ficar presente nesta noite. Me ensina a escutar e a
-                    falar com carinho. Se eu me distraí, me perdoa. Se eu errei, me levanta. Eu
-                    deixo o celular na gaveta e o meu coração aberto. Amém.
-                  </blockquote>
-                </div>
-              </article>
-
-              <article className="sample-card">
-                <span className="sample-badge">Página 2 · Gaveta + Desafio</span>
-                <h3>3. Feche a Gaveta</h3>
-                <p className="sample-meta">Gesto prático da noite · 1 minuto</p>
-
-                <div className="sample-block">
-                  <h4>O celular fica guardado até de manhã</h4>
-                  <ul className="sample-list">
-                    <li>
-                      Se precisar de despertador, use um comum ou deixe o celular{" "}
-                      <strong>fora do quarto</strong>, com o alarme ligado.
-                    </li>
-                    <li>
-                      Ele só volta amanhã de manhã. Se alguém precisar de você de verdade, o telefone
-                      toca da gaveta e você ouve.
-                    </li>
-                    <li>
-                      Se hoje não deu para ficar sem ele a noite toda, tudo bem: fique ao menos até
-                      o fim deste encontro. A próxima semana é uma nova chance, sem dívida nenhuma.
-                    </li>
-                  </ul>
-                </div>
-
-                <div className="sample-block">
-                  <h4>Desafio da semana (opcional, 1 frase)</h4>
-                  <p className="sample-note-box">
-                    Antes de dormir em um dia desta semana, diga a alguém da sua casa (ou escreva
-                    num papel): <strong>&ldquo;Eu quero voltar para casa de verdade.&rdquo;</strong>
-                  </p>
-                </div>
-
-                <div className="sample-block">
-                  <h4>Anotações</h4>
-                  <div aria-hidden="true" className="sample-lines">
-                    <span />
-                    <span />
-                  </div>
-                </div>
-
-                <p className="sample-next">
-                  Próxima semana: Encontro 2 · A Única Coisa Necessária (Lucas 10:38-42)
-                </p>
-              </article>
-            </div>
+          <div className="mq" data-mq="" data-s="7" data-w="230">
+            <ul aria-label="Páginas do Encontro 1" className="mq-t">
+              {ENCONTRO_1_PAGINAS.map((img) => (
+                <li key={img.src}>
+                  <WebpPicture {...img} />
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="mq mq-p" data-mq="" data-s="5" data-w="132">
-            <ul aria-label="Amostras dos outros encontros" className="mq-t">
-              {CAPAS_NEUTRAS.map((capa) => (
-                <li key={capa.titulo}>
-                  <NeutralBox aspectRatio="3/4" subtitle={capa.subtitulo} title={capa.titulo} />
+            <ul aria-label="Capas de outros encontros" className="mq-t">
+              {DEMOS_FAIXA_2.map((img) => (
+                <li key={img.src}>
+                  <WebpPicture {...img} />
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="mq mq-p rev" data-mq="" data-s="5" data-w="132">
+            <ul aria-label="Mais capas de encontros" className="mq-t">
+              {DEMOS_FAIXA_3.map((img) => (
+                <li key={img.src}>
+                  <WebpPicture {...img} />
                 </li>
               ))}
             </ul>
@@ -512,11 +437,11 @@ function Index() {
             <h2>Por que este formato cabe em uma noite comum</h2>
             <div className="ben-g">
               <div className="ben-f">
-                <NeutralBox
-                  aspectRatio="896/1200"
-                  light
-                  subtitle="Encontro impresso à mesa com Bíblia e gaveta fechada"
-                  title="52 Encontros com Jesus"
+                <WebpPicture
+                  alt="Homem segurando o Encontro 43 impresso na sala, à noite, com o celular na gaveta"
+                  height={1029}
+                  src="/images/52-encontros-demo-7.webp"
+                  width={768}
                 />
               </div>
               <ul className="ben">
@@ -589,10 +514,11 @@ function Index() {
             </p>
             <PlanAnchorCta label="QUERO COMEÇAR ESTA NOITE" />
             <div className="frame">
-              <NeutralBox
-                aspectRatio="896/1200"
-                subtitle="O Pai que Corre ao Encontro (Lc 15:11-24)"
-                title="Encontro 1 · Página 1"
+              <WebpPicture
+                alt="Primeira página do Encontro 1: O Pai que Corre ao Encontro"
+                height={1029}
+                src="/images/52-encontros-pagina-1.webp"
+                width={768}
               />
             </div>
           </div>
@@ -672,20 +598,18 @@ function Index() {
           </div>
         </section>
 
-        {/* Secção 5: Tudo o que você recebe */}
+        {/* Secção 5: Tudo o que você recebe (com Faixa 4 do Guia da Gaveta) */}
         <section className="sec cv" id="d6">
           <div className="wrap">
             <h2>Veja tudo o que você recebe</h2>
             <div className="nar">
               <div className="card split">
                 <div className="split-i">
-                  <img
-                    alt="52 Encontros com Jesus para Homens e Guia da Gaveta"
-                    decoding="async"
-                    height={576}
-                    loading="lazy"
-                    src="/52-encontros-mockup-hero.jpg"
-                    width={1024}
+                  <WebpPicture
+                    alt="Livro 52 Encontros com Jesus para Homens, páginas dos encontros, tablet, celular e a gaveta com o Diário da Gaveta"
+                    height={670}
+                    src="/images/52-encontros-mockup-hero.webp"
+                    width={1200}
                   />
                 </div>
                 <div>
@@ -720,13 +644,9 @@ function Index() {
 
           <div className="mq" data-mq="" data-s="7" data-w="230">
             <ul aria-label="Páginas do Guia da Gaveta" className="mq-t">
-              {GUIA_PAGINAS_NEUTRAS.map((pagina) => (
-                <li key={pagina.titulo}>
-                  <NeutralBox
-                    aspectRatio="595/841"
-                    subtitle={pagina.subtitulo}
-                    title={pagina.titulo}
-                  />
+              {GUIA_PAGINAS.map((img) => (
+                <li key={img.src}>
+                  <WebpPicture {...img} />
                 </li>
               ))}
             </ul>
@@ -773,11 +693,11 @@ function Index() {
           <div className="wrap">
             <h2>Não para por aí: no Plano Completo você também recebe 3 bônus exclusivos</h2>
             <div className="bonus-all">
-              <NeutralBox
-                aspectRatio="669/373"
-                light
-                subtitle="20 Perguntas · Cartão-Convite · Calendário das 52 Noites"
-                title="Os 3 Bônus do Plano Completo"
+              <WebpPicture
+                alt="Os 3 bônus juntos: 20 Perguntas para Abrir a Conversa em Casa, Cartão-Convite e Calendário das 52 Noites"
+                height={373}
+                src="/images/52-encontros-bonus-geral.webp"
+                width={669}
               />
             </div>
 
@@ -785,11 +705,11 @@ function Index() {
               <article className="bonus">
                 <span className="bb">BÔNUS 1</span>
                 <div className="bonus-i">
-                  <NeutralBox
-                    aspectRatio="669/373"
-                    light
-                    subtitle="Roteiro leve para conversar à mesa ou antes de dormir"
-                    title="20 Perguntas para Abrir a Conversa"
+                  <WebpPicture
+                    alt="Livro 20 Perguntas para Abrir a Conversa em Casa, com cartões de perguntas e celular"
+                    height={373}
+                    src="/images/52-encontros-bonus-20-perguntas.webp"
+                    width={669}
                   />
                 </div>
                 <h3>20 Perguntas para Abrir a Conversa em Casa</h3>
@@ -803,11 +723,11 @@ function Index() {
               <article className="bonus">
                 <span className="bb">BÔNUS 2</span>
                 <div className="bonus-i">
-                  <NeutralBox
-                    aspectRatio="669/373"
-                    light
-                    subtitle="Convite pronto para imprimir ou enviar por mensagem"
-                    title="Cartão-Convite para Imprimir"
+                  <WebpPicture
+                    alt="Cartão-Convite para imprimir: Topa 7 minutos comigo hoje?"
+                    height={373}
+                    src="/images/52-encontros-bonus-cartao-convite.webp"
+                    width={669}
                   />
                 </div>
                 <h3>Cartão-Convite para Imprimir</h3>
@@ -821,11 +741,11 @@ function Index() {
               <article className="bonus">
                 <span className="bb">BÔNUS 3</span>
                 <div className="bonus-i">
-                  <NeutralBox
-                    aspectRatio="669/373"
-                    light
-                    subtitle="Folha para marcar as noites feitas e recomeçar sem culpa"
-                    title="Calendário das 52 Noites"
+                  <WebpPicture
+                    alt="Calendário das 52 Noites, impresso e no celular"
+                    height={373}
+                    src="/images/52-encontros-bonus-calendario-52-noites.webp"
+                    width={669}
                   />
                 </div>
                 <h3>Calendário das 52 Noites (sem culpa)</h3>
@@ -861,12 +781,10 @@ function Index() {
                   <strong>6 meses de encontros</strong>
                 </p>
                 <div className="plan-i">
-                  <img
-                    alt="Plano Básico: 26 Encontros com Jesus e o Guia da Gaveta"
-                    decoding="async"
+                  <WebpPicture
+                    alt="Plano Básico: 26 encontros e o Guia da Gaveta, sem bônus"
                     height={373}
-                    loading="lazy"
-                    src="/52-encontros-mockup-hero.jpg"
+                    src="/images/52-encontros-plano-basico.webp"
                     width={669}
                   />
                 </div>
@@ -918,12 +836,10 @@ function Index() {
                   <strong>1 ano inteiro de encontros: 52 semanas</strong>
                 </p>
                 <div className="plan-i">
-                  <img
-                    alt="Plano Completo: 52 Encontros com Jesus para Homens, Guia da Gaveta e 3 Bônus"
-                    decoding="async"
+                  <WebpPicture
+                    alt="Plano Completo: os 52 encontros, o Guia da Gaveta e os 3 bônus"
                     height={373}
-                    loading="lazy"
-                    src="/52-encontros-mockup-hero.jpg"
+                    src="/images/52-encontros-plano-completo.webp"
                     width={669}
                   />
                 </div>

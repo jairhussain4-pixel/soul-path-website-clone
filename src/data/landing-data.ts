@@ -71,21 +71,120 @@ export const PARTES_ENCONTRO = [
   ["A Gaveta", "O celular fica guardado até de manhã", "1 min"],
 ] as const;
 
-export const CAPAS_NEUTRAS = [
-  { titulo: "Encontro 3", subtitulo: "Um Lugar Deserto (Mc 1:35-39)" },
-  { titulo: "Encontro 14", subtitulo: "Senhor, Ensina-nos a Orar (Lc 11:1-13)" },
-  { titulo: "Encontro 20", subtitulo: "Calma, Mar (Mc 4:35-41)" },
-  { titulo: "Encontro 30", subtitulo: "Recomeço à Beira do Lago (Jo 21:1-19)" },
-  { titulo: "Encontro 52", subtitulo: "Eu Estou com Vocês (Mt 28:16-20)" },
-] as const;
+export interface CarouselImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
 
-export const GUIA_PAGINAS_NEUTRAS = [
-  { titulo: "Como Montar a Sua Gaveta", subtitulo: "Guia da Gaveta · Página 1" },
-  { titulo: "Encontro-Modelo Passo a Passo", subtitulo: "Guia da Gaveta · Página 3" },
-  { titulo: "Sozinho, a Dois ou em Família", subtitulo: "Guia da Gaveta · Página 5" },
-  { titulo: "O Encontro Certo para a Hora Certa", subtitulo: "Guia da Gaveta · Página 8" },
-  { titulo: "Mapa das 52 Semanas", subtitulo: "Guia da Gaveta · Página 10" },
-] as const;
+export const ENCONTRO_1_PAGINAS: CarouselImage[] = [
+  {
+    src: "/images/52-encontros-pagina-1.webp",
+    alt: "Página 1 do Encontro 1, O Pai que Corre ao Encontro: Antes de começar e Abra a cena",
+    width: 768,
+    height: 1029,
+  },
+  {
+    src: "/images/52-encontros-pagina-2.webp",
+    alt: "Página 2 do Encontro 1: Três momentos da cena",
+    width: 768,
+    height: 1029,
+  },
+  {
+    src: "/images/52-encontros-pagina-3.webp",
+    alt: "Página 3 do Encontro 1: Fale e ore, com a pergunta, a oração escrita e o Método da Gaveta",
+    width: 768,
+    height: 1029,
+  },
+  {
+    src: "/images/52-encontros-pagina-4.webp",
+    alt: "Página 4 do Encontro 1: Feche a gaveta, desafio da semana e anotações",
+    width: 768,
+    height: 1029,
+  },
+];
+
+export const DEMOS_FAIXA_2: CarouselImage[] = [
+  {
+    src: "/images/52-encontros-demo-1.webp",
+    alt: "Encontro 3: Um Lugar Deserto, Antes do Amanhecer, impresso, nas mãos de um homem",
+    width: 480,
+    height: 643,
+  },
+  {
+    src: "/images/52-encontros-demo-4.webp",
+    alt: "Página do Encontro 20: Calma, Mar",
+    width: 480,
+    height: 679,
+  },
+  {
+    src: "/images/52-encontros-demo-2.webp",
+    alt: "Encontro 30: Recomeço à Beira do Lago, impresso, nas mãos de um homem",
+    width: 480,
+    height: 643,
+  },
+  {
+    src: "/images/52-encontros-demo-6.webp",
+    alt: "Página do Encontro 5: Fica Conosco, Já É Tarde",
+    width: 480,
+    height: 679,
+  },
+];
+
+export const DEMOS_FAIXA_3: CarouselImage[] = [
+  {
+    src: "/images/52-encontros-demo-7.webp",
+    alt: "Encontro 43: Venham a Mim e Descansem, impresso, nas mãos de um homem na sala",
+    width: 768,
+    height: 1029,
+  },
+  {
+    src: "/images/52-encontros-demo-5.webp",
+    alt: "Página do Encontro 28: A Mulher no Poço ao Meio-Dia",
+    width: 480,
+    height: 679,
+  },
+  {
+    src: "/images/52-encontros-demo-8.webp",
+    alt: "Página do Encontro 7: Zaqueu, Hoje Eu Fico na Sua Casa",
+    width: 480,
+    height: 678,
+  },
+  {
+    src: "/images/52-encontros-demo-3.webp",
+    alt: "Encontro 52: Eu Estou com Vocês, impresso, nas mãos de um homem",
+    width: 480,
+    height: 643,
+  },
+];
+
+export const GUIA_PAGINAS: CarouselImage[] = [
+  {
+    src: "/images/52-encontros-guia-1.webp",
+    alt: "Primeira página do Guia da Gaveta: para quem é este guia e o que você tem nas mãos",
+    width: 595,
+    height: 841,
+  },
+  {
+    src: "/images/52-encontros-guia-4.webp",
+    alt: "Guia da Gaveta: A anatomia de cada encontro",
+    width: 595,
+    height: 841,
+  },
+  {
+    src: "/images/52-encontros-guia-3.webp",
+    alt: "Guia da Gaveta: Mapa das 52 semanas, com objeto e pergunta de abertura de cada encontro",
+    width: 595,
+    height: 841,
+  },
+  {
+    src: "/images/52-encontros-guia-2.webp",
+    alt: "Guia da Gaveta: O encontro-modelo, passo a passo",
+    width: 595,
+    height: 841,
+  },
+];
 
 export const CICLOS_ENCONTROS = [
   {

@@ -101,7 +101,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "52 encontros prontos, uma noite por semana: abra a cena de Jesus, ore e deixe o celular na gaveta pelo Método da Gaveta. Sozinho ou a dois.",
       },
-      { property: "og:image", content: "/52-encontros-mockup-hero.jpg" },
+      { property: "og:image", content: "/images/52-encontros-mockup-hero.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -127,9 +127,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "preload",
         as: "image",
-        type: "image/jpeg",
+        type: "image/webp",
         fetchPriority: "high",
-        href: "/52-encontros-mockup-hero.jpg",
+        href: "/images/52-encontros-mockup-hero.webp",
       },
     ],
   }),

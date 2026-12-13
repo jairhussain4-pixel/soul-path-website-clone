@@ -591,157 +591,6 @@ h3 {
   text-align: center;
 }
 
-.ph-sub {
-  font-size: 12.5px;
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--mut);
-}
-
-.ph.ph-light {
-  background: var(--bge);
-  border: 1px solid var(--gl);
-  outline: 1px solid rgba(184, 134, 47, 0.45);
-  box-shadow: 0 6px 16px rgba(17, 26, 46, 0.08);
-}
-
-.ph.ph-light .ph-t {
-  color: var(--n1);
-}
-
-.ph.ph-light .ph-sub {
-  color: var(--ink2);
-}
-
-/* Cartões HTML/CSS da amostra do Encontro 1 */
-.sample-grid {
-  display: grid;
-  gap: 18px;
-  margin-top: 24px;
-}
-
-.sample-card {
-  display: flex;
-  flex-direction: column;
-  padding: 20px 18px;
-  background: #fff;
-  border: 1px solid var(--gl);
-  border-top: 4px solid var(--n1);
-  border-radius: 6px;
-  box-shadow:
-    0 1px 2px rgba(17, 26, 46, 0.07),
-    0 10px 24px rgba(17, 26, 46, 0.07);
-}
-
-.sample-badge {
-  display: inline-block;
-  align-self: flex-start;
-  margin-bottom: 10px;
-  padding: 4px 10px;
-  border-radius: 3px;
-  background: var(--n1);
-  color: var(--g1);
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.sample-card h3 {
-  font-size: 19px;
-}
-
-.sample-meta {
-  margin-top: 4px;
-  color: var(--g4);
-  font-size: 13.5px;
-  font-weight: 700;
-}
-
-.sample-block {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(205, 178, 122, 0.45);
-  font-size: 15px;
-  line-height: 1.48;
-}
-
-.sample-block h4 {
-  margin: 0 0 6px;
-  color: var(--n1);
-  font-family: var(--sans);
-  font-size: 13.5px;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-}
-
-.sample-block p + p {
-  margin-top: 8px;
-}
-
-.sample-note-box {
-  margin-top: 8px;
-  padding: 9px 11px;
-  border-radius: 4px;
-  background: var(--bge);
-  border-left: 3px solid var(--g3);
-  font-size: 14.5px;
-}
-
-.sample-quote {
-  margin: 8px 0 0;
-  padding: 10px 12px;
-  border-radius: 4px;
-  background: var(--bge);
-  border-left: 3px solid var(--g3);
-  color: var(--n1);
-  font-family: var(--serif);
-  font-size: 15.5px;
-  font-weight: 700;
-  line-height: 1.38;
-}
-
-.sample-prayer {
-  margin: 8px 0 0;
-  padding: 11px 12px;
-  border-radius: 4px;
-  background: var(--n1);
-  color: var(--pg);
-  font-size: 14.5px;
-  line-height: 1.5;
-}
-
-.sample-list {
-  margin-top: 6px;
-  padding-left: 18px;
-  list-style: disc;
-}
-
-.sample-list li + li {
-  margin-top: 6px;
-}
-
-.sample-lines {
-  margin-top: 8px;
-  display: grid;
-  gap: 8px;
-}
-
-.sample-lines span {
-  display: block;
-  height: 16px;
-  border-bottom: 1px dashed var(--gl);
-}
-
-.sample-next {
-  margin-top: auto;
-  padding-top: 12px;
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--g4);
-}
-
 .tbl-w {
   margin-top: 18px;
   overflow: hidden;
@@ -1022,10 +871,6 @@ summary:focus-visible {
 
 .plan-i img {
   width: 100%;
-  aspect-ratio: 669/373;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 4px;
 }
 
 .plan-c {
@@ -1459,10 +1304,6 @@ footer {
     max-width: 480px;
     margin-left: auto;
     margin-right: auto;
-  }
-  .sample-grid {
-    grid-template-columns: repeat(3, 1fr);
-    align-items: stretch;
   }
   .cyc {
     grid-template-columns: repeat(2, 1fr);
