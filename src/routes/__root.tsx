@@ -77,22 +77,56 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      { title: "52 Estudos Bíblicos Prontos para Quem Lidera Homens na Igreja" },
+      {
+        name: "description",
+        content:
+          "Um estudo por semana durante um ano inteiro, com cena bíblica, 3 princípios, perguntas, desafio da semana e oração. Serve para culto de homens, grupo, célula ou discipulado.",
+      },
+      { name: "theme-color", content: "#ffffff" },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "pt_BR" },
+      {
+        property: "og:title",
+        content: "52 Estudos Bíblicos Prontos para Quem Lidera Homens na Igreja",
+      },
+      {
+        property: "og:description",
+        content:
+          "Um estudo por semana durante um ano inteiro, com cena bíblica, 3 princípios, perguntas, desafio da semana e oração.",
+      },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/assets/favicon.8645b662d0.svg", type: "image/svg+xml" },
+      {
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+        href: "/assets/albert-sans-latin.8b024ffd39.woff2",
+      },
+      {
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+        href: "/assets/cinzel-latin-700.e30aae05f7.woff2",
+      },
+      {
+        rel: "preload",
+        as: "image",
+        type: "image/avif",
+        fetchPriority: "high",
+        imageSizes: "(min-width:1000px) 560px, 78vw",
+        imageSrcSet:
+          "/assets/mockup-1-hero-principal-768.ee21feff00.avif 768w, /assets/mockup-1-hero-principal-1200.bbeb90ca46.avif 1200w",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -103,7 +137,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <head>
         <HeadContent />
       </head>
