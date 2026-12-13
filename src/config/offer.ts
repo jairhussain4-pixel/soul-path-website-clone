@@ -1,4 +1,4 @@
-// Configuração central da oferta Celular na Gaveta.
+// Configuração central da oferta 52 Encontros com Jesus para Homens.
 // Preencha os placeholders antes de publicar em produção.
 
 export const CHECKOUT_LINKS = {

@@ -3,8 +3,10 @@ import { useEffect, useLayoutEffect, useState, type CSSProperties, type MouseEve
 
 import { buildCheckoutUrl, CHECKOUT_LINKS, LEGAL_CONFIG } from "@/config/offer";
 import {
+  CAPAS_NEUTRAS,
   CICLOS_ENCONTROS,
   FAQ_ITENS,
+  GUIA_PAGINAS_NEUTRAS,
   HERO_VARIANT_STORAGE_KEY,
   HERO_VARIANTS,
   normalizeHeroVariant,
@@ -29,31 +31,6 @@ export const Route = createFileRoute("/")({
   },
   component: Index,
 });
-
-function BrandLogo({ light = false }: { light?: boolean }) {
-  return (
-    <span className={light ? "footer-brand" : "brand"}>
-      <span aria-hidden="true" className="brand-mark">
-        <svg fill="none" viewBox="0 0 24 24">
-          <path
-            d="M4 10h16v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8Z"
-            fill="#152C52"
-            stroke="#F5B24A"
-            strokeWidth="1.7"
-          />
-          <path
-            d="M3 10h18l-2-4H5l-2 4Z"
-            fill="#6B1F2E"
-            stroke="#F5B24A"
-            strokeWidth="1.5"
-          />
-          <rect fill="#F5B24A" height="2.4" rx="1.2" width="6" x="9" y="13.8" />
-        </svg>
-      </span>
-      <span>Celular na Gaveta</span>
-    </span>
-  );
-}
 
 function SecurityMicro({
   text = "Acesso imediato · Compra segura",
@@ -116,6 +93,25 @@ function CicloDetails({
         ))}
       </ol>
     </details>
+  );
+}
+
+function NeutralBox({
+  title,
+  subtitle,
+  aspectRatio,
+  light = false,
+}: {
+  title: string;
+  subtitle?: string;
+  aspectRatio: string;
+  light?: boolean;
+}) {
+  return (
+    <div className={light ? "ph ph-light" : "ph"} style={{ aspectRatio }}>
+      <span className="ph-t">{title}</span>
+      {subtitle && <span className="ph-sub">{subtitle}</span>}
+    </div>
   );
 }
 
@@ -184,6 +180,59 @@ function Index() {
 
     const cleanups: Array<() => void> = [];
 
+    // Carrosséis contínuos no mesmo formato do original
+    if (!reduceMotion) {
+      const faixas = doc.querySelectorAll<HTMLElement>("[data-mq]");
+      faixas.forEach((faixa) => {
+        const trilho = faixa.firstElementChild;
+        if (!trilho) return;
+        const itens = Array.from(trilho.children);
+        if (itens.length === 0) return;
+
+        const largura = Number(faixa.getAttribute("data-w"));
+        const segundos = Number(faixa.getAttribute("data-s"));
+        const ecra = Math.max(window.screen.width, window.screen.height, window.innerWidth);
+        const copias = Math.max(1, Math.ceil(ecra / (itens.length * largura)));
+
+        const clonedNodes: Element[] = [];
+        for (let i = 1; i < 2 * copias; i++) {
+          itens.forEach((item) => {
+            const clone = item.cloneNode(true) as Element;
+            clone.setAttribute("aria-hidden", "true");
+            clone.setAttribute("data-mq-clone", "true");
+            trilho.appendChild(clone);
+            clonedNodes.push(clone);
+          });
+        }
+
+        faixa.style.setProperty("--d", `${copias * itens.length * segundos}s`);
+        faixa.classList.add("on");
+
+        const onPointerDown = () => faixa.classList.add("hold");
+        const onContextMenu = (e: Event) => e.preventDefault();
+        faixa.addEventListener("pointerdown", onPointerDown);
+        faixa.addEventListener("contextmenu", onContextMenu);
+
+        cleanups.push(() => {
+          faixa.classList.remove("on", "hold");
+          faixa.style.removeProperty("--d");
+          faixa.removeEventListener("pointerdown", onPointerDown);
+          faixa.removeEventListener("contextmenu", onContextMenu);
+          clonedNodes.forEach((node) => node.remove());
+        });
+      });
+
+      const soltar = () => {
+        faixas.forEach((faixa) => faixa.classList.remove("hold"));
+      };
+      const releaseEvents = ["pointerup", "pointercancel", "blur"] as const;
+      releaseEvents.forEach((evt) => window.addEventListener(evt, soltar));
+      cleanups.push(() => {
+        releaseEvents.forEach((evt) => window.removeEventListener(evt, soltar));
+      });
+    }
+
+    // Barra fixa e animações de entrada
     if ("IntersectionObserver" in window) {
       let topoVisivel = true;
       let planosVisiveis = false;
@@ -257,23 +306,20 @@ function Index() {
         <section className="hero" id="topo">
           <div className="wrap">
             <div className="hero-t">
-              <div>
-                <BrandLogo />
-              </div>
               <p className="selo">{hero.eyebrow}</p>
-              <h1>{hero.h1}</h1>
-              <p className="hero-sub">{hero.subheadline}</p>
-              <p className="hero-sup">{hero.supportLine}</p>
+              <h1>
+                {hero.h1Prefix} <span className="hl">{hero.h1Highlight}</span>
+              </h1>
             </div>
             <div className="hero-i">
               <img
-                alt="Mockup do material Celular na Gaveta: 52 encontros semanais com Jesus, em PDF, no tablet e impressos"
+                alt="52 Encontros com Jesus para Homens: livro, tablet, celular e fichas impressas do Método da Gaveta"
                 decoding="async"
                 fetchPriority="high"
-                height={600}
+                height={576}
                 loading="eager"
-                src="/assets/celular-na-gaveta-mockup-hero.svg"
-                width={960}
+                src="/52-encontros-mockup-hero.jpg"
+                width={1024}
               />
             </div>
             <ul className="chk cards">
@@ -281,20 +327,17 @@ function Index() {
                 <li key={bullet}>{bullet}</li>
               ))}
             </ul>
-            <PlanAnchorCta
-              label="QUERO MEUS 52 ENCONTROS"
-              microText="Pagamento aprovado · acesso por e-mail e área de membros em instantes · 15 dias de garantia"
-            />
+            <PlanAnchorCta label="QUERO MEUS 52 ENCONTROS" />
           </div>
         </section>
 
-        {/* Secção 1: Veja por dentro (Encontro 1 em HTML/CSS + Tabela) */}
+        {/* Secção 1: Veja por dentro (Encontro 1 em HTML/CSS + capas neutras + tabela) */}
         <section className="sec bge cv" id="d2">
           <div className="wrap">
-            <h2>Veja por dentro o Encontro 1: o Pai que Corre ao Encontro</h2>
+            <h2>Veja por dentro um dos encontros que você vai receber</h2>
             <p className="ctr nar">
-              Este é o Encontro 1, com base em Lucas 15:11-24, página por página. Os 52 seguem o
-              mesmo caminho.
+              Este é o <strong>Encontro 1: O Pai que Corre ao Encontro</strong> (Lucas 15:11-24),
+              página por parte. Os 52 seguem o mesmo padrão.
             </p>
 
             <div className="sample-grid">
@@ -322,21 +365,19 @@ function Index() {
                   </p>
                   <p>
                     Um pai tinha dois filhos. O mais novo chegou um dia e disse: &quot;Pai, eu
-                    quero a minha parte agora.&quot; Era um pedido duro, quase como dizer &quot;para
-                    mim, você já não importa tanto.&quot; Mesmo assim, o pai não discutiu. Dividiu o
-                    que tinha, e o filho partiu.
+                    quero a minha parte agora.&quot; Mesmo sendo um pedido duro, o pai dividiu o que
+                    tinha, e o filho partiu.
                   </p>
                   <p>
-                    Longe de casa, o jovem gastou tudo. Quando o dinheiro acabou, veio uma fome
-                    forte na região, e ele acabou cuidando de porcos para ter o que comer. Foi ali,
-                    no chão, que ele &quot;caiu em si&quot; e decidiu voltar ensaiando pedir para
-                    ser aceito como empregado.
+                    Longe de casa, gastou tudo e acabou cuidando de porcos para ter o que comer. Foi
+                    ali que ele &quot;caiu em si&quot; e pegou a estrada de volta ensaiando pedir
+                    para ser aceito como empregado.
                   </p>
                   <p>
-                    Quando o filho ainda estava <strong>longe</strong>, o pai o viu. Ele estava
-                    olhando para a estrada. Teve compaixão, saiu <strong>correndo</strong>, abraçou
-                    e beijou o filho. O rapaz começou o discurso, mas o pai nem esperou o final:
-                    mandou trazer a melhor roupa, um anel, sandálias e preparar uma festa.
+                    Quando o filho ainda estava <strong>longe</strong>, o pai o viu. Teve compaixão,
+                    saiu <strong>correndo</strong>, abraçou e beijou o filho. Nem esperou o final
+                    do discurso: mandou trazer a melhor roupa, um anel, sandálias e preparar uma
+                    festa.
                   </p>
                 </div>
               </article>
@@ -425,24 +466,36 @@ function Index() {
                 </p>
               </article>
             </div>
+          </div>
 
+          <div className="mq mq-p" data-mq="" data-s="5" data-w="132">
+            <ul aria-label="Amostras dos outros encontros" className="mq-t">
+              {CAPAS_NEUTRAS.map((capa) => (
+                <li key={capa.titulo}>
+                  <NeutralBox aspectRatio="3/4" subtitle={capa.subtitulo} title={capa.titulo} />
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="wrap">
             <div className="nar mt2">
-              <h3 className="ctr">Cada encontro já vem com o caminho pronto</h3>
+              <h3 className="ctr">Cada encontro já vem com o caminho pronto:</h3>
               <div className="tbl-w">
                 <table className="tbl">
                   <thead>
                     <tr>
                       <th scope="col">Parte do encontro</th>
-                      <th scope="col">O que acontece</th>
+                      <th scope="col">O que ela resolve</th>
                       <th scope="col">Tempo</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {PARTES_ENCONTRO.map((row) => (
-                      <tr className={row.isTotal ? "tbl-total" : undefined} key={row.parte}>
-                        <td>{row.parte}</td>
-                        <td>{row.acontece}</td>
-                        <td>{row.tempo}</td>
+                    {PARTES_ENCONTRO.map(([parte, resolve, tempo]) => (
+                      <tr key={parte}>
+                        <td>{parte}</td>
+                        <td>{resolve}</td>
+                        <td>{tempo}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -455,60 +508,70 @@ function Index() {
 
         {/* Secção 2: Benefícios */}
         <section className="sec cv" id="d3">
-          <div className="wrap nar">
+          <div className="wrap">
             <h2>Por que este formato cabe em uma noite comum</h2>
-            <ul className="ben">
-              <li>
-                <svg aria-hidden="true" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="9.5" />
-                  <path d="M12 6.5V12l3.5 2" />
-                </svg>
-                <div>
-                  <strong>Nada para preparar.</strong> O encontro está pronto. Você abre a página da
-                  semana, lê e ora. Sem planejamento, sem pilha de leitura.
-                </div>
-              </li>
-              <li>
-                <svg aria-hidden="true" viewBox="0 0 24 24">
-                  <path d="M12 6.5C10 4.8 7 4 3 4v15c4 0 7 .8 9 2.5 2-1.7 5-2.5 9-2.5V4c-4 0-7 .8-9 2.5zM12 6.5v15" />
-                </svg>
-                <div>
-                  <strong>Uma cena, não um sermão.</strong> Cada encontro parte de um momento da vida
-                  de Jesus. Dá para entender sem ter estudado teologia.
-                </div>
-              </li>
-              <li>
-                <svg aria-hidden="true" viewBox="0 0 24 24">
-                  <path d="M4 10h16v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8ZM3 10h18l-2-4H5l-2 4Z" />
-                  <path d="M9.5 14h5" />
-                </svg>
-                <div>
-                  <strong>Termina em algo que se vê em casa.</strong> Um devocional comum acaba na
-                  leitura. Este acaba em um gesto concreto: o celular na gaveta até de manhã.
-                </div>
-              </li>
-              <li>
-                <svg aria-hidden="true" viewBox="0 0 24 24">
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                  <circle cx="9" cy="7" r="4" />
-                  <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
-                </svg>
-                <div>
-                  <strong>Serve sozinho ou a dois.</strong> Cada encontro tem uma pergunta para quem
-                  está sozinho e uma para quem está acompanhado.
-                </div>
-              </li>
-              <li>
-                <svg aria-hidden="true" viewBox="0 0 24 24">
-                  <rect height="17" rx="2.5" width="18" x="3" y="4.5" />
-                  <path d="M3 10h18M8 2.5v4M16 2.5v4M8 15l2.5 2.5L16 12" />
-                </svg>
-                <div>
-                  <strong>Sem dívida de leitura.</strong> Se uma semana passou em branco, você segue
-                  na próxima. Ninguém cobra, nada fica atrasado.
-                </div>
-              </li>
-            </ul>
+            <div className="ben-g">
+              <div className="ben-f">
+                <NeutralBox
+                  aspectRatio="896/1200"
+                  light
+                  subtitle="Encontro impresso à mesa com Bíblia e gaveta fechada"
+                  title="52 Encontros com Jesus"
+                />
+              </div>
+              <ul className="ben">
+                <li>
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9.5" />
+                    <path d="M12 6.5V12l3.5 2" />
+                  </svg>
+                  <div>
+                    <strong>Nada para preparar.</strong> O encontro está pronto. Você abre a página
+                    da semana, lê e ora. Sem planejamento, sem pilha de leitura.
+                  </div>
+                </li>
+                <li>
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M12 6.5C10 4.8 7 4 3 4v15c4 0 7 .8 9 2.5 2-1.7 5-2.5 9-2.5V4c-4 0-7 .8-9 2.5zM12 6.5v15" />
+                  </svg>
+                  <div>
+                    <strong>Uma cena, não um sermão.</strong> Cada encontro parte de um momento da
+                    vida de Jesus. Dá para entender sem ter estudado teologia.
+                  </div>
+                </li>
+                <li>
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M4 10h16v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8ZM3 10h18l-2-4H5l-2 4Z" />
+                    <path d="M9.5 14h5" />
+                  </svg>
+                  <div>
+                    <strong>Termina em algo que se vê em casa.</strong> Um devocional comum acaba na
+                    leitura. Este termina no Método da Gaveta: o celular guardado até de manhã.
+                  </div>
+                </li>
+                <li>
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                  <div>
+                    <strong>Serve sozinho ou a dois.</strong> Cada encontro traz uma pergunta para
+                    quem está sozinho e outra para quem está acompanhado.
+                  </div>
+                </li>
+                <li>
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <rect height="17" rx="2.5" width="18" x="3" y="4.5" />
+                    <path d="M3 10h18M8 2.5v4M16 2.5v4M8 14.5h3M13 14.5h3M8 18h3" />
+                  </svg>
+                  <div>
+                    <strong>Sem dívida de leitura.</strong> Se uma semana passou em branco, você
+                    segue na próxima. Ninguém cobra, nada fica atrasado.
+                  </div>
+                </li>
+              </ul>
+            </div>
           </div>
         </section>
 
@@ -516,15 +579,22 @@ function Index() {
         <section className="sec nv key cv" id="d4">
           <div className="wrap nar ctr">
             <h2>
-              Sua próxima noite já pode ser o <span className="hl">Encontro 1</span>
+              Sua próxima noite já pode começar com o <span className="hl">Encontro 1</span>
             </h2>
             <p>
-              Você não precisa esperar a segunda-feira nem o começo do mês. Escolha o plano, receba
-              o acesso e, ainda hoje, faça este gesto simples:{" "}
+              Você não precisa esperar a segunda-feira nem o começo do mês. Escolha o plano e receba
+              o acesso agora. Ainda hoje, faça este gesto simples:{" "}
               <strong>abra uma gaveta e deixe o celular lá dentro.</strong> O Encontro 1 começa por
               aí.
             </p>
             <PlanAnchorCta label="QUERO COMEÇAR ESTA NOITE" />
+            <div className="frame">
+              <NeutralBox
+                aspectRatio="896/1200"
+                subtitle="O Pai que Corre ao Encontro (Lc 15:11-24)"
+                title="Encontro 1 · Página 1"
+              />
+            </div>
           </div>
         </section>
 
@@ -535,8 +605,9 @@ function Index() {
               <h2>Um presente que não cobra nada dele</h2>
               <div className="gift-box">
                 <p>
-                  Nem todo convite precisa de conversa difícil. Você compra o Celular na Gaveta,
-                  recebe o acesso no seu e-mail e encaminha para ele, com um recado curto, como:{" "}
+                  Nem todo convite precisa de conversa difícil. Você compra o{" "}
+                  <strong>52 Encontros com Jesus para Homens</strong>, recebe o acesso no seu e-mail
+                  e encaminha para ele, com um recado curto, como:{" "}
                   <em>
                     &ldquo;Achei isso e lembrei de você. Quando quiser, é só abrir a noite de
                     hoje.&rdquo;
@@ -568,22 +639,34 @@ function Index() {
         {/* Secção 4: Ideal para quem */}
         <section className="sec bge cv" id="d5">
           <div className="wrap nar">
-            <h2>Este material é para quem quer...</h2>
+            <h2>Este material é ideal para você que deseja...</h2>
             <ul className="chk cards">
               <li>
-                Terminar a noite com uma cena de Jesus em vez de mais uma rolagem de tela
+                <strong>Terminar a noite com uma cena de Jesus</strong> em vez de mais uma rolagem de
+                tela
               </li>
               <li>
-                Orar em casa com uma frase pronta, sem precisar &quot;saber falar bonito&quot;
+                <strong>Orar em casa com uma frase pronta</strong>, sem precisar &quot;saber falar
+                bonito&quot;
               </li>
-              <li>Ter um momento semanal a dois, sem discussão e sem cobrança</li>
               <li>
-                Começar de novo sem culpa, mesmo que as últimas semanas tenham passado em branco
+                <strong>Ter um momento semanal a dois</strong> com a sua esposa, sem discussão e sem
+                cobrança
               </li>
-              <li>Ler a Bíblia por cenas curtas, sem entrar em capítulos longos</li>
-              <li>Presentear o marido ou a esposa com um caminho simples, sem sermão</li>
               <li>
-                Ter um ano inteiro de noites marcadas e parar de pensar &quot;amanhã eu começo&quot;
+                <strong>Começar de novo sem culpa</strong>, mesmo que as últimas semanas tenham
+                passado em branco
+              </li>
+              <li>
+                <strong>Ler a Bíblia por cenas curtas</strong>, em cerca de 7 minutos, sem entrar
+                em capítulos longos
+              </li>
+              <li>
+                <strong>Presentear o marido ou a esposa</strong> com um caminho simples, sem sermão
+              </li>
+              <li>
+                <strong>Ter um ano inteiro de noites marcadas</strong> e parar de pensar
+                &quot;amanhã eu começo&quot;
               </li>
             </ul>
           </div>
@@ -597,24 +680,27 @@ function Index() {
               <div className="card split">
                 <div className="split-i">
                   <img
-                    alt="Mockup Celular na Gaveta: 52 Encontros Prontos e Guia da Gaveta"
+                    alt="52 Encontros com Jesus para Homens e Guia da Gaveta"
                     decoding="async"
-                    height={380}
+                    height={576}
                     loading="lazy"
-                    src="/assets/celular-na-gaveta-mockup-completo.svg"
-                    width={680}
+                    src="/52-encontros-mockup-hero.jpg"
+                    width={1024}
                   />
                 </div>
                 <div>
-                  <h3>52 Encontros Prontos (1 por semana, o ano inteiro)</h3>
+                  <h3>52 Encontros Prontos (1 por semana, 1 ano completo)</h3>
                   <p className="mt">
                     Cada encontro tem duas páginas e cabe em cerca de 7 minutos: a cena de Jesus
                     recontada, uma pergunta, uma oração escrita, uma frase para a semana e a
-                    instrução da gaveta. Veja os 52 temas:
+                    instrução do Método da Gaveta.
                   </p>
                 </div>
               </div>
 
+              <p className="mt2">
+                <strong>Veja os 52 temas:</strong>
+              </p>
               <details className="acc">
                 <summary>Ver os 52 encontros</summary>
                 <div className="cyc">
@@ -629,8 +715,29 @@ function Index() {
                 O manual curto que acompanha os encontros. Mesmo quem nunca orou em voz alta
                 consegue começar na primeira noite.
               </p>
+            </div>
+          </div>
 
-              <ul className="chk cards mt">
+          <div className="mq" data-mq="" data-s="7" data-w="230">
+            <ul aria-label="Páginas do Guia da Gaveta" className="mq-t">
+              {GUIA_PAGINAS_NEUTRAS.map((pagina) => (
+                <li key={pagina.titulo}>
+                  <NeutralBox
+                    aspectRatio="595/841"
+                    subtitle={pagina.subtitulo}
+                    title={pagina.titulo}
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="wrap">
+            <div className="nar mt2">
+              <p>
+                <strong>Dentro do Guia:</strong>
+              </p>
+              <ul className="chk cards">
                 <li>
                   <strong>Como montar a sua gaveta:</strong> onde deixar o celular, o carregador e
                   um despertador comum, para a noite funcionar
@@ -656,7 +763,6 @@ function Index() {
                   cada encontro (bacia, rede, pão, lanterna...)
                 </li>
               </ul>
-
               <PlanAnchorCta label="QUERO MEUS 52 ENCONTROS" />
             </div>
           </div>
@@ -665,19 +771,25 @@ function Index() {
         {/* Secção 6: Bônus */}
         <section className="sec bge cv" id="d7">
           <div className="wrap">
-            <h2>Não para por aí: no Plano Completo você também recebe 3 bônus</h2>
+            <h2>Não para por aí: no Plano Completo você também recebe 3 bônus exclusivos</h2>
+            <div className="bonus-all">
+              <NeutralBox
+                aspectRatio="669/373"
+                light
+                subtitle="20 Perguntas · Cartão-Convite · Calendário das 52 Noites"
+                title="Os 3 Bônus do Plano Completo"
+              />
+            </div>
 
             <div className="bonus-g">
               <article className="bonus">
                 <span className="bb">BÔNUS 1</span>
                 <div className="bonus-i">
-                  <img
-                    alt="Mockup do Bônus 1: 20 Perguntas para Abrir a Conversa em Casa"
-                    decoding="async"
-                    height={380}
-                    loading="lazy"
-                    src="/assets/celular-na-gaveta-mockup-bonus-1.svg"
-                    width={680}
+                  <NeutralBox
+                    aspectRatio="669/373"
+                    light
+                    subtitle="Roteiro leve para conversar à mesa ou antes de dormir"
+                    title="20 Perguntas para Abrir a Conversa"
                   />
                 </div>
                 <h3>20 Perguntas para Abrir a Conversa em Casa</h3>
@@ -691,13 +803,11 @@ function Index() {
               <article className="bonus">
                 <span className="bb">BÔNUS 2</span>
                 <div className="bonus-i">
-                  <img
-                    alt="Mockup do Bônus 2: Cartão-Convite para Imprimir"
-                    decoding="async"
-                    height={380}
-                    loading="lazy"
-                    src="/assets/celular-na-gaveta-mockup-bonus-2.svg"
-                    width={680}
+                  <NeutralBox
+                    aspectRatio="669/373"
+                    light
+                    subtitle="Convite pronto para imprimir ou enviar por mensagem"
+                    title="Cartão-Convite para Imprimir"
                   />
                 </div>
                 <h3>Cartão-Convite para Imprimir</h3>
@@ -711,13 +821,11 @@ function Index() {
               <article className="bonus">
                 <span className="bb">BÔNUS 3</span>
                 <div className="bonus-i">
-                  <img
-                    alt="Mockup do Bônus 3: Calendário das 52 Noites (sem culpa)"
-                    decoding="async"
-                    height={380}
-                    loading="lazy"
-                    src="/assets/celular-na-gaveta-mockup-bonus-3.svg"
-                    width={680}
+                  <NeutralBox
+                    aspectRatio="669/373"
+                    light
+                    subtitle="Folha para marcar as noites feitas e recomeçar sem culpa"
+                    title="Calendário das 52 Noites"
                   />
                 </div>
                 <h3>Calendário das 52 Noites (sem culpa)</h3>
@@ -731,7 +839,7 @@ function Index() {
 
             <div className="res nv nar">
               <p>
-                <strong>Resumo do que você recebe no Plano Completo:</strong>
+                <strong>Resumo de tudo que vem no 52 Encontros com Jesus para Homens:</strong>
               </p>
               <p>
                 52 encontros prontos + Guia da Gaveta + 20 Perguntas para Abrir a Conversa +
@@ -742,7 +850,7 @@ function Index() {
           </div>
         </section>
 
-        {/* Secção 7: Escolha o seu plano */}
+        {/* Secção 7: Planos */}
         <section className="sec cv" id="planos">
           <div className="wrap">
             <h2>Escolha o seu plano</h2>
@@ -754,20 +862,20 @@ function Index() {
                 </p>
                 <div className="plan-i">
                   <img
-                    alt="Mockup Plano Básico: 26 Encontros Prontos e Guia da Gaveta"
+                    alt="Plano Básico: 26 Encontros com Jesus e o Guia da Gaveta"
                     decoding="async"
-                    height={380}
+                    height={373}
                     loading="lazy"
-                    src="/assets/celular-na-gaveta-mockup-basico.svg"
-                    width={680}
+                    src="/52-encontros-mockup-hero.jpg"
+                    width={669}
                   />
                 </div>
                 <ul className="chk">
                   <li>
-                    <strong>26 Encontros Prontos</strong> (1 a 26: Ciclos 1 e 2)
+                    <strong>26 Encontros Prontos</strong> (encontros 1 a 26: Ciclos 1 e 2)
                   </li>
                   <li>Guia da Gaveta completo</li>
-                  <li>Acesso por e-mail + área de membros</li>
+                  <li>Acesso por e-mail e área de membros</li>
                   <li className="no">
                     <strong>NÃO RECEBE:</strong> Encontros 27 a 52
                   </li>
@@ -807,21 +915,21 @@ function Index() {
                 <span className="tag">RECOMENDADO</span>
                 <h3>PLANO COMPLETO</h3>
                 <p className="plan-s">
-                  <strong>1 ano inteiro: 52 semanas</strong>
+                  <strong>1 ano inteiro de encontros: 52 semanas</strong>
                 </p>
                 <div className="plan-i">
                   <img
-                    alt="Mockup Plano Completo: 52 Encontros Prontos, Guia da Gaveta e 3 Bônus"
+                    alt="Plano Completo: 52 Encontros com Jesus para Homens, Guia da Gaveta e 3 Bônus"
                     decoding="async"
-                    height={380}
+                    height={373}
                     loading="lazy"
-                    src="/assets/celular-na-gaveta-mockup-completo.svg"
-                    width={680}
+                    src="/52-encontros-mockup-hero.jpg"
+                    width={669}
                   />
                 </div>
                 <ul className="chk">
                   <li>
-                    <strong>52 Encontros Prontos</strong> (1 por semana, o ano todo)
+                    <strong>52 Encontros Prontos</strong>: 1 por semana, o ano todo
                   </li>
                   <li>Guia da Gaveta completo</li>
                   <li>
@@ -833,7 +941,7 @@ function Index() {
                   <li>
                     <strong>Bônus 3:</strong> Calendário das 52 Noites (sem culpa)
                   </li>
-                  <li>Acesso por e-mail + área de membros</li>
+                  <li>Acesso por e-mail e área de membros</li>
                 </ul>
                 <div className="val">
                   <p className="price">
@@ -861,34 +969,34 @@ function Index() {
         <section className="sec bge cv" id="gar">
           <div className="wrap nar">
             <div className="gar">
-              <svg aria-label="Garantia de 15 dias" role="img" viewBox="0 0 124 124">
+              <svg aria-label="Selo de garantia de 15 dias" role="img" viewBox="0 0 124 124">
                 <defs>
                   <linearGradient id="gs" x1="0" x2="0" y1="0" y2="1">
-                    <stop offset="0" stopColor="#fde2ae" />
-                    <stop offset=".55" stopColor="#f5b24a" />
-                    <stop offset="1" stopColor="#b57414" />
+                    <stop offset="0" stopColor="#f7e3a1" />
+                    <stop offset=".55" stopColor="#d4a64a" />
+                    <stop offset="1" stopColor="#8a621d" />
                   </linearGradient>
                   <g id="lau">
                     <path
                       d="M55.7 106.6A45 45 0 0 1 36.8 24.7"
                       fill="none"
-                      stroke="#f5b24a"
+                      stroke="#d4a64a"
                       strokeWidth=".9"
                     />
                     <path
                       d="M52.6 106Q48 105.1 44.8 108.6Q49.5 109.5 52.6 106zM52.6 106Q51.1 101.6 46.6 100.5Q48.1 105 52.6 106zM40.7 101.6Q36.5 99.5 32.5 101.9Q36.7 104.1 40.7 101.6zM40.7 101.6Q40.5 96.9 36.4 94.7Q36.6 99.4 40.7 101.6zM30.5 94.1Q27.1 90.8 22.5 92Q25.9 95.3 30.5 94.1zM30.5 94.1Q31.6 89.5 28.3 86.2Q27.1 90.8 30.5 94.1zM22.7 84Q20.4 79.9 15.7 79.8Q18 83.9 22.7 84zM22.7 84Q25.1 79.9 22.8 75.8Q20.5 79.9 22.7 84zM18.2 72.1Q17 67.6 12.6 66.1Q13.7 70.7 18.2 72.1zM18.2 72.1Q21.6 68.9 20.6 64.3Q17.2 67.5 18.2 72.1zM17.1 59.4Q17.3 54.8 13.4 52.1Q13.2 56.8 17.1 59.4zM17.1 59.4Q21.2 57.3 21.6 52.6Q17.4 54.8 17.1 59.4zM19.6 47Q21.1 42.5 18.1 38.9Q16.6 43.4 19.6 47zM19.6 47Q24.2 46.1 25.8 41.7Q21.2 42.6 19.6 47zM25.5 35.7Q28.2 31.9 26.3 27.6Q23.6 31.4 25.5 35.7zM25.5 35.7Q30.2 36.1 33 32.3Q28.3 31.9 25.5 35.7zM34.3 26.5Q38 23.6 37.4 18.9Q33.7 21.9 34.3 26.5zM34.3 26.5Q38.7 28.2 42.4 25.4Q38 23.7 34.3 26.5z"
-                      fill="#f5b24a"
+                      fill="#d4a64a"
                     />
                   </g>
                 </defs>
                 <circle cx="62" cy="62" fill="url(#gs)" r="61" />
-                <circle cx="62" cy="62" fill="#0b1b33" r="56.5" />
-                <circle cx="62" cy="62" fill="none" r="54" stroke="#f5b24a" strokeWidth=".8" />
+                <circle cx="62" cy="62" fill="#111a2e" r="56.5" />
+                <circle cx="62" cy="62" fill="none" r="54" stroke="#d4a64a" strokeWidth=".8" />
                 <use href="#lau" />
                 <use href="#lau" transform="matrix(-1 0 0 1 124 0)" />
                 <g
-                  fill="#fde2ae"
-                  fontFamily="Playfair Display,Georgia,serif"
+                  fill="#f7e3a1"
+                  fontFamily="Cinzel Num,Cinzel,Georgia,serif"
                   fontWeight="700"
                   textAnchor="middle"
                 >
@@ -903,50 +1011,46 @@ function Index() {
                   </text>
                 </g>
               </svg>
-              <h3>Garantia de 15 dias, sem perguntas</h3>
+              <h3>GARANTIA DE 15 DIAS</h3>
               <p>
-                Abra o Guia, faça o Encontro 1 e deixe o celular na gaveta uma noite. Se achar que o
-                material não é para você, peça o reembolso em até 15 dias e devolvemos 100% do
-                valor, sem perguntas e sem burocracia.
+                Abra o Guia da Gaveta, faça o Encontro 1 e deixe o celular na gaveta uma noite. Se
+                achar que o material não é para você, peça o reembolso em até 15 dias e devolvemos
+                100% do valor, sem perguntas e sem burocracia.
               </p>
             </div>
           </div>
         </section>
 
-        {/* Secção 9: Como você recebe */}
+        {/* Secção 9: Como é o acesso */}
         <section className="sec cv" id="ace">
           <div className="wrap">
-            <h2>Como você recebe</h2>
+            <h2>COMO É O ACESSO</h2>
             <ol className="steps">
               <li>
                 <b aria-hidden="true">I</b>
                 <span>
-                  <strong>Escolha o plano e finalize a compra</strong> pelo Pix ou cartão, em ambiente
-                  seguro da Cakto.
+                  Você escolhe o plano e finaliza a compra pelo Pix ou cartão, em ambiente seguro da
+                  Cakto.
                 </span>
               </li>
               <li>
                 <b aria-hidden="true">II</b>
                 <span>
-                  <strong>Pagamento aprovado, acesso na hora.</strong> Você recebe no e-mail o acesso
-                  à área de membros e aos PDFs, em instantes. Se não achar, confira o spam ou a aba
-                  Promoções.
+                  Na hora, recebe no <strong>e-mail</strong> o acesso à área de membros e aos PDFs do{" "}
+                  <strong>52 Encontros com Jesus para Homens</strong>.
                 </span>
               </li>
               <li>
                 <b aria-hidden="true">III</b>
-                <span>
-                  <strong>Abra a noite de hoje.</strong> Leia no celular ou imprima, e comece pelo
-                  Encontro 1.
-                </span>
+                <span>Imprima ou abra no celular, faça o Encontro 1 e feche a gaveta hoje à noite.</span>
               </li>
             </ol>
 
             <div className="nar">
               <p className="support-note">
-                <strong>Entrega e suporte:</strong> Pagamento aprovado, acesso por e-mail e área de
-                membros em segundos. Se algo não chegar, nosso suporte responde em{" "}
-                {LEGAL_CONFIG.prazoResposta} pelo e-mail {LEGAL_CONFIG.emailSuporte}.
+                Pagamento aprovado, acesso por e-mail e área de membros em segundos. Se algo não
+                chegar, confira o spam ou escreva para {LEGAL_CONFIG.emailSuporte} (respondemos em{" "}
+                {LEGAL_CONFIG.prazoResposta}).
               </p>
             </div>
 
@@ -969,29 +1073,14 @@ function Index() {
             ))}
           </div>
         </section>
-
-        {/* Secção 11: CTA final */}
-        <section className="sec nv key cv" id="cta-final">
-          <div className="wrap nar ctr">
-            <h2>Esta noite pode ser a primeira de 52</h2>
-            <p>
-              Um encontro por semana. Uma cena de Jesus, uma oração e o celular na gaveta. Sem
-              sermão, sem pressa, sem cobrança.
-            </p>
-            <PlanAnchorCta
-              label="QUERO MEUS 52 ENCONTROS"
-              microText="Pagamento aprovado · acesso na hora · 15 dias de garantia"
-            />
-          </div>
-        </section>
       </main>
 
       <footer>
         <div className="wrap nar">
-          <BrandLogo light />
           <p className="legal">
-            © 2026 · Celular na Gaveta · Todos os direitos reservados · Material de apoio devocional.
-            Não substitui orientação pastoral, aconselhamento profissional nem tratamento de saúde.
+            © 2026 · 52 Encontros com Jesus para Homens · Todos os direitos reservados · Material de
+            apoio devocional. Não substitui orientação pastoral, aconselhamento profissional nem
+            tratamento de saúde.
             <br />
             {LEGAL_CONFIG.responsavel} · Contato: {LEGAL_CONFIG.emailSuporte}
           </p>
@@ -1003,7 +1092,7 @@ function Index() {
       </footer>
 
       <div className="bar" id="bar">
-        <p>Celular na Gaveta · 52 encontros semanais</p>
+        <p>52 Encontros com Jesus + guia + 3 bônus</p>
         <a className="buy" href="#planos" onClick={scrollToPlanos}>
           QUERO AGORA
         </a>

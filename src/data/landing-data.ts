@@ -13,39 +13,34 @@ export function normalizeHeroVariant(raw: unknown): HeroVariant | null {
 
 export interface HeroCopy {
   eyebrow: string;
-  h1: string;
-  subheadline: string;
-  supportLine: string;
+  h1Prefix: string;
+  h1Highlight: string;
   bullets: [string, string, string, string, string];
 }
 
 const SHARED_BULLET_2 =
   "Cada encontro parte de uma cena real de Jesus: o pai que corre, a tempestade, o poço, o jardim";
-const SHARED_BULLET_3 = "Três passos simples: abra a cena, fale e ore, feche a gaveta";
-const SHARED_BULLET_4 = "Uma noite por semana, cerca de 7 minutos, sozinho ou a dois";
+const SHARED_BULLET_3 = "Use sozinho antes de dormir ou a dois, com a sua esposa, lado a lado";
+const SHARED_BULLET_4 = "Funciona em 7, 15 ou 30 minutos, uma noite por semana";
 
 export const HERO_VARIANTS: Record<HeroVariant, HeroCopy> = {
   homem: {
-    eyebrow: "52 ENCONTROS SEMANAIS COM JESUS",
-    h1: "23h. A casa dorme. A tela não.",
-    subheadline:
-      "Uma cena de Jesus, uma oração e o celular na gaveta. 52 encontros prontos, uma noite por semana, sem precisar saber pregar.",
-    supportLine:
-      "Celular na Gaveta · 52 encontros prontos para voltar para casa de verdade, baseados em cenas da vida de Jesus.",
+    eyebrow: "52 ENCONTROS COM JESUS · PARA HOMENS",
+    h1Prefix:
+      "52 Encontros Prontos para o Homem que Quer Voltar para Casa de Verdade, Baseados em",
+    h1Highlight: "Cenas da Vida de Jesus",
     bullets: [
-      "52 encontros prontos, de uma página para a cena e uma página para a conversa, para ler no celular ou imprimir",
+      "52 encontros completos, de uma cena e uma conversa, prontos para imprimir ou usar no celular",
       SHARED_BULLET_2,
       SHARED_BULLET_3,
       SHARED_BULLET_4,
-      "Você não precisa ser pastor, nem saber pregar, nem ter feito curso nenhum",
+      "Você não precisa saber pregar nem ter feito teologia",
     ],
   },
   esposa: {
     eyebrow: "UM PRESENTE PARA O CASAL",
-    h1: "Um presente para ele. Sem sermão.",
-    subheadline:
-      "52 encontros curtos com Jesus, no ritmo dele: uma cena, uma oração e o celular na gaveta. Você compra, ele abre quando quiser e, se ele topar, vocês fazem juntos.",
-    supportLine: "Celular na Gaveta · 52 encontros prontos para voltar para casa de verdade.",
+    h1Prefix: "Um Presente para Ele: 52 Encontros com Jesus, Sem Sermão, Baseados em",
+    h1Highlight: "Cenas da Vida de Jesus",
     bullets: [
       "Presente digital: o acesso chega no seu e-mail e você encaminha para ele em um minuto",
       SHARED_BULLET_2,
@@ -56,10 +51,8 @@ export const HERO_VARIANTS: Record<HeroVariant, HeroCopy> = {
   },
   dois: {
     eyebrow: "PARA FAZER A DOIS",
-    h1: "Topa 7 minutos comigo hoje?",
-    subheadline:
-      "52 encontros semanais para largar a tela, ler uma cena de Jesus e orar juntos antes de dormir. Uma noite por semana, sem preparo.",
-    supportLine: "Celular na Gaveta · 52 encontros prontos para voltar para casa de verdade.",
+    h1Prefix: "52 Encontros Prontos para o Casal Largar a Tela e Orar Junto, Baseados em",
+    h1Highlight: "Cenas da Vida de Jesus",
     bullets: [
       "52 encontros pensados para duas pessoas lado a lado, com uma pergunta para cada um",
       SHARED_BULLET_2,
@@ -71,42 +64,27 @@ export const HERO_VARIANTS: Record<HeroVariant, HeroCopy> = {
 };
 
 export const PARTES_ENCONTRO = [
-  {
-    parte: "Abra a cena",
-    acontece: "Um momento da vida de Jesus, recontado em linguagem simples",
-    tempo: "3 min",
-    isTotal: false,
-  },
-  {
-    parte: "Uma pergunta",
-    acontece: "Uma única pergunta para pensar (ou responder em voz alta)",
-    tempo: "1 min",
-    isTotal: false,
-  },
-  {
-    parte: "Fale e ore",
-    acontece: "Uma oração já escrita, para ler sozinho ou a dois",
-    tempo: "1 min",
-    isTotal: false,
-  },
-  {
-    parte: "Uma frase para a semana",
-    acontece: "Um pequeno passo para levar até o próximo encontro",
-    tempo: "1 min",
-    isTotal: false,
-  },
-  {
-    parte: "Feche a gaveta",
-    acontece: "O celular fica guardado até de manhã",
-    tempo: "1 min",
-    isTotal: false,
-  },
-  {
-    parte: "Total",
-    acontece: "",
-    tempo: "cerca de 7 minutos",
-    isTotal: true,
-  },
+  ["A Cena", "O que Jesus fez, de fato?", "2 min"],
+  ["Versículo-chave", "Que frase eu levo para a semana?", "1 min"],
+  ["A Pergunta", "Onde essa cena me atinge?", "2 min"],
+  ["A Oração", "O que vou dizer a Deus sobre isso?", "1 min"],
+  ["A Gaveta", "O celular fica guardado até de manhã", "1 min"],
+] as const;
+
+export const CAPAS_NEUTRAS = [
+  { titulo: "Encontro 3", subtitulo: "Um Lugar Deserto (Mc 1:35-39)" },
+  { titulo: "Encontro 14", subtitulo: "Senhor, Ensina-nos a Orar (Lc 11:1-13)" },
+  { titulo: "Encontro 20", subtitulo: "Calma, Mar (Mc 4:35-41)" },
+  { titulo: "Encontro 30", subtitulo: "Recomeço à Beira do Lago (Jo 21:1-19)" },
+  { titulo: "Encontro 52", subtitulo: "Eu Estou com Vocês (Mt 28:16-20)" },
+] as const;
+
+export const GUIA_PAGINAS_NEUTRAS = [
+  { titulo: "Como Montar a Sua Gaveta", subtitulo: "Guia da Gaveta · Página 1" },
+  { titulo: "Encontro-Modelo Passo a Passo", subtitulo: "Guia da Gaveta · Página 3" },
+  { titulo: "Sozinho, a Dois ou em Família", subtitulo: "Guia da Gaveta · Página 5" },
+  { titulo: "O Encontro Certo para a Hora Certa", subtitulo: "Guia da Gaveta · Página 8" },
+  { titulo: "Mapa das 52 Semanas", subtitulo: "Guia da Gaveta · Página 10" },
 ] as const;
 
 export const CICLOS_ENCONTROS = [
@@ -195,7 +173,7 @@ export const CICLOS_ENCONTROS = [
 export const FAQ_ITENS = [
   [
     "1. Como e quando eu recebo o acesso?",
-    `Logo depois da confirmação do pagamento, que no Pix é em segundos, você recebe um e-mail com o acesso à área de membros e aos PDFs. Se não aparecer em alguns minutos, olhe o spam ou a aba Promoções. Se mesmo assim não chegar, escreva para ${LEGAL_CONFIG.emailSuporte} e resolvemos.`,
+    `Logo depois da confirmação do pagamento, que no Pix é em segundos, você recebe um e-mail com o acesso à área de membros e aos PDFs do 52 Encontros com Jesus para Homens. Se não aparecer em alguns minutos, olhe o spam ou a aba Promoções. Se mesmo assim não chegar, escreva para ${LEGAL_CONFIG.emailSuporte} e resolvemos.`,
   ],
   [
     "2. Preciso ser pastor ou saber pregar?",
@@ -203,7 +181,7 @@ export const FAQ_ITENS = [
   ],
   [
     "3. Quanto tempo leva cada encontro?",
-    "Em torno de 7 minutos. É uma noite por semana, sem preparo. Se quiser conversar mais depois, o Guia mostra como esticar para 15 ou 20 minutos.",
+    "Em torno de 7 minutos. É uma noite por semana, sem preparo. Se quiser conversar mais depois, o Guia da Gaveta mostra como esticar para 15 ou 30 minutos.",
   ],
   [
     "4. E se eu falhar uma semana?",
@@ -215,11 +193,11 @@ export const FAQ_ITENS = [
   ],
   [
     "6. Posso fazer sozinho, a dois ou com os filhos?",
-    "Pode. Cada encontro tem uma pergunta para quem está sozinho e outra para quem está acompanhado. O Guia da Gaveta explica como adaptar para o casal e para a família.",
+    "Pode. Cada encontro tem uma pergunta para quem está sozinho e outra para quem está acompanhado. O Guia da Gaveta explica como adaptar o 52 Encontros com Jesus para o casal e para a família.",
   ],
   [
     "7. Qual a diferença entre os planos?",
-    "O Plano Básico traz 26 encontros (6 meses) e o Guia da Gaveta. O Plano Completo traz os 52 encontros (1 ano), o Guia, as 20 Perguntas para Abrir a Conversa em Casa, o Cartão-Convite e o Calendário das 52 Noites.",
+    "O Plano Básico traz 26 encontros (6 meses) e o Guia da Gaveta. O Plano Completo traz os 52 Encontros com Jesus (1 ano), o Guia da Gaveta, as 20 Perguntas para Abrir a Conversa em Casa, o Cartão-Convite e o Calendário das 52 Noites.",
   ],
   [
     "8. É impresso ou digital? Qual tradução da Bíblia?",

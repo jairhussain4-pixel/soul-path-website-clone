@@ -80,42 +80,57 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { name: "robots", content: "noindex, nofollow" },
       {
-        title: "Celular na Gaveta · 52 encontros semanais com Jesus para voltar para casa de verdade",
+        title:
+          "52 Encontros com Jesus para Homens · Encontros Semanais Baseados em Cenas da Vida de Jesus",
       },
       {
         name: "description",
         content:
-          "52 encontros prontos, uma noite por semana: abra a cena de Jesus, ore e deixe o celular na gaveta. Sozinho ou a dois.",
+          "52 encontros prontos, uma noite por semana: abra a cena de Jesus, ore e deixe o celular na gaveta pelo Método da Gaveta. Sozinho ou a dois.",
       },
-      { name: "theme-color", content: "#0B1B33" },
+      { name: "theme-color", content: "#ffffff" },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "pt_BR" },
       {
         property: "og:title",
-        content: "Celular na Gaveta · 52 encontros semanais com Jesus para voltar para casa de verdade",
+        content:
+          "52 Encontros com Jesus para Homens · Encontros Semanais Baseados em Cenas da Vida de Jesus",
       },
       {
         property: "og:description",
         content:
-          "52 encontros prontos, uma noite por semana: abra a cena de Jesus, ore e deixe o celular na gaveta. Sozinho ou a dois.",
+          "52 encontros prontos, uma noite por semana: abra a cena de Jesus, ore e deixe o celular na gaveta pelo Método da Gaveta. Sozinho ou a dois.",
       },
-      { property: "og:image", content: "/assets/celular-na-gaveta-og.svg" },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
+      { property: "og:image", content: "/52-encontros-mockup-hero.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap",
-      },
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/assets/celular-na-gaveta-favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/assets/52-encontros-favicon.svg", type: "image/svg+xml" },
+      {
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+        href: "/assets/52-encontros-albert-sans.woff2",
+      },
+      {
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+        href: "/assets/52-encontros-cinzel.woff2",
+      },
+      {
+        rel: "preload",
+        as: "image",
+        type: "image/jpeg",
+        fetchPriority: "high",
+        href: "/52-encontros-mockup-hero.jpg",
+      },
     ],
   }),
   shellComponent: RootShell,

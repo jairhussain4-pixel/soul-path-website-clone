@@ -4,7 +4,7 @@ import { LEGAL_CONFIG } from "@/config/offer";
 
 export const Route = createFileRoute("/politica-de-privacidade")({
   head: () => ({
-    meta: [{ title: "Política de Privacidade · Celular na Gaveta" }],
+    meta: [{ title: "Política de Privacidade · 52 Encontros com Jesus para Homens" }],
   }),
   component: PoliticaDePrivacidade,
 });
@@ -19,7 +19,7 @@ function PoliticaDePrivacidade() {
         <h1>Política de Privacidade</h1>
         <p>
           Esta Política de Privacidade descreve como os dados são tratados no âmbito do projeto{" "}
-          <strong>Celular na Gaveta</strong>, sob responsabilidade de{" "}
+          <strong>52 Encontros com Jesus para Homens</strong>, sob responsabilidade de{" "}
           <strong>{LEGAL_CONFIG.responsavel}</strong>, em conformidade com a Lei Geral de Proteção
           de Dados (LGPD — Lei n.º 13.709/2018). [A REVER: incluir dados completos do controlador.]
         </p>

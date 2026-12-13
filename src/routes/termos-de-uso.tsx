@@ -4,7 +4,7 @@ import { LEGAL_CONFIG } from "@/config/offer";
 
 export const Route = createFileRoute("/termos-de-uso")({
   head: () => ({
-    meta: [{ title: "Termos de Uso · Celular na Gaveta" }],
+    meta: [{ title: "Termos de Uso · 52 Encontros com Jesus para Homens" }],
   }),
   component: TermosDeUso,
 });
@@ -19,7 +19,7 @@ function TermosDeUso() {
         <h1>Termos de Uso</h1>
         <p>
           Estes Termos de Uso regulam o acesso e a utilização do material digital{" "}
-          <strong>Celular na Gaveta</strong>, disponibilizado por{" "}
+          <strong>52 Encontros com Jesus para Homens</strong>, disponibilizado por{" "}
           <strong>{LEGAL_CONFIG.responsavel}</strong>. [A REVER: inserir endereço completo e
           informações cadastrais, se aplicável.]
         </p>
@@ -50,7 +50,7 @@ function TermosDeUso() {
 
         <h2>4. Natureza do conteúdo</h2>
         <p>
-          O Celular na Gaveta é um material de apoio devocional e não substitui orientação
+          O 52 Encontros com Jesus para Homens é um material de apoio devocional e não substitui orientação
           pastoral, aconselhamento profissional nem tratamento de saúde.
         </p>
 

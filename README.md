@@ -1,6 +1,6 @@
-# Celular na Gaveta
+# 52 Encontros com Jesus para Homens
 
-Projeto web da oferta **Celular na Gaveta** (52 encontros semanais com Jesus para voltar para casa de verdade), construído com Vite, React e TanStack Start.
+Projeto web da oferta **52 Encontros com Jesus para Homens** (52 encontros semanais baseados em cenas da vida de Jesus), construído com Vite, React e TanStack Start.
 
 ## Desenvolvimento local
 
