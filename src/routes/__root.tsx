@@ -18,16 +18,16 @@ function NotFoundComponent() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">Página não encontrada</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+          O endereço que você procura não existe ou foi movido.
         </p>
         <div className="mt-6">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Go home
+            Voltar para o início
           </Link>
         </div>
       </div>
@@ -46,10 +46,10 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+          Não foi possível carregar esta página
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+          Ocorreu um erro inesperado. Você pode tentar novamente ou voltar para a página inicial.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -59,13 +59,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
+            Tentar novamente
           </button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            Go home
+            Voltar para o início
           </a>
         </div>
       </div>
@@ -78,55 +78,44 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { title: "52 Estudos Bíblicos Prontos para Quem Lidera Homens na Igreja" },
+      { name: "robots", content: "noindex, nofollow" },
+      {
+        title: "Celular na Gaveta · 52 encontros semanais com Jesus para voltar para casa de verdade",
+      },
       {
         name: "description",
         content:
-          "Um estudo por semana durante um ano inteiro, com cena bíblica, 3 princípios, perguntas, desafio da semana e oração. Serve para culto de homens, grupo, célula ou discipulado.",
+          "52 encontros prontos, uma noite por semana: abra a cena de Jesus, ore e deixe o celular na gaveta. Sozinho ou a dois.",
       },
-      { name: "theme-color", content: "#ffffff" },
+      { name: "theme-color", content: "#0B1B33" },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "pt_BR" },
       {
         property: "og:title",
-        content: "52 Estudos Bíblicos Prontos para Quem Lidera Homens na Igreja",
+        content: "Celular na Gaveta · 52 encontros semanais com Jesus para voltar para casa de verdade",
       },
       {
         property: "og:description",
         content:
-          "Um estudo por semana durante um ano inteiro, com cena bíblica, 3 princípios, perguntas, desafio da semana e oração.",
+          "52 encontros prontos, uma noite por semana: abra a cena de Jesus, ore e deixe o celular na gaveta. Sozinho ou a dois.",
       },
+      { property: "og:image", content: "/assets/celular-na-gaveta-og.svg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/assets/favicon.8645b662d0.svg", type: "image/svg+xml" },
-      {
-        rel: "preload",
-        as: "font",
-        type: "font/woff2",
-        crossOrigin: "anonymous",
-        href: "/assets/albert-sans-latin.8b024ffd39.woff2",
-      },
-      {
-        rel: "preload",
-        as: "font",
-        type: "font/woff2",
-        crossOrigin: "anonymous",
-        href: "/assets/cinzel-latin-700.e30aae05f7.woff2",
-      },
-      {
-        rel: "preload",
-        as: "image",
-        type: "image/avif",
-        fetchPriority: "high",
-        imageSizes: "(min-width:1000px) 560px, 78vw",
-        imageSrcSet:
-          "/assets/mockup-1-hero-principal-768.ee21feff00.avif 768w, /assets/mockup-1-hero-principal-1200.bbeb90ca46.avif 1200w",
-      },
+      { rel: "icon", href: "/assets/celular-na-gaveta-favicon.svg", type: "image/svg+xml" },
     ],
   }),
   shellComponent: RootShell,

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" fill="none">
+  <rect width="680" height="380" rx="14" fill="#F6EEE3"/>
+  <rect x="14" y="14" width="652" height="352" rx="10" fill="#FFFFFF" stroke="#D9C5A8" stroke-width="2" stroke-dasharray="8 6"/>
+  <rect x="200" y="54" width="280" height="204" rx="10" fill="#0B1B33" stroke="#F5B24A" stroke-width="2.5"/>
+  <rect x="228" y="84" width="224" height="16" rx="4" fill="#F5B24A"/>
+  <rect x="228" y="118" width="180" height="12" rx="4" fill="#F6EEE3" fill-opacity=".6"/>
+  <rect x="228" y="144" width="200" height="12" rx="4" fill="#F6EEE3" fill-opacity=".4"/>
+  <rect x="130" y="292" width="420" height="40" rx="8" fill="#6B1F2E"/>
+  <text x="340" y="318" fill="#F6EEE3" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">[MOCKUP CELULAR NA GAVETA] · BÔNUS 1</text>
+</svg>
