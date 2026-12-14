@@ -97,9 +97,27 @@ function AppLayout() {
             <Link
               activeProps={{ className: "gaveta-nav-item active" }}
               className="gaveta-nav-item"
+              style={{ gap: "4px" }}
               to="/app/mais"
             >
-              <span>Mais</span>
+              <svg
+                aria-hidden="true"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                style={{ flexShrink: 0 }}
+                viewBox="0 0 24 24"
+                width="15"
+              >
+                <rect height="4" rx="1" width="18" x="3" y="8" />
+                <path d="M12 8v13" />
+                <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+                <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
+              </svg>
+              <span>Bônus</span>
             </Link>
           </nav>
         )}

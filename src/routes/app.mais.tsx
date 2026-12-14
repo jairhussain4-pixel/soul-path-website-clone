@@ -1,6 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
+import { BonusCards } from "@/components/app/BonusCards";
 import { InstallBanner } from "@/components/app/InstallBanner";
 import { suporteEmail } from "@/config/app";
 import { useGaveta } from "@/lib/gaveta/context";
@@ -9,10 +10,10 @@ import { appHead } from "@/lib/gaveta/head";
 export const Route = createFileRoute("/app/mais")({
   ssr: false,
   head: appHead,
-  component: AppMais,
+  component: AppBonus,
 });
 
-function AppMais() {
+function AppBonus() {
   const { email, sair } = useGaveta();
   const [mostrarInstalar, setMostrarInstalar] = useState(false);
   const emailSuporte = suporteEmail();
@@ -20,36 +21,12 @@ function AppMais() {
   return (
     <div className="gaveta-stack">
       <div>
-        <p className="gaveta-section-kicker">Mais no app</p>
-        <h1 className="gaveta-h1">Materiais e conta</h1>
+        <p className="gaveta-section-kicker">Bônus</p>
+        <h1 className="gaveta-h1">Seus bônus</h1>
         {email && <p className="gaveta-muted">{email}</p>}
       </div>
 
-      <section className="gaveta-card gaveta-menu-list">
-        <Link className="gaveta-menu-item" to="/app/raio-x">
-          <div>
-            <p className="gaveta-menu-title">Raio-X da Casa</p>
-            <p className="gaveta-muted">Espelho simples para escolher por onde começar</p>
-          </div>
-          <span className="gaveta-menu-right">Abrir →</span>
-        </Link>
-
-        <Link className="gaveta-menu-item" to="/app/conversas">
-          <div>
-            <p className="gaveta-menu-title">30 Conversas que Todo Homem Adia em Casa</p>
-            <p className="gaveta-muted">Roteiros curtos para falar sem se defender</p>
-          </div>
-          <span className="gaveta-menu-right">Abrir →</span>
-        </Link>
-
-        <Link className="gaveta-menu-item" to="/app/atualizacoes">
-          <div>
-            <p className="gaveta-menu-title">Atualizações</p>
-            <p className="gaveta-muted">Novos encontros e materiais no app</p>
-          </div>
-          <span className="gaveta-menu-right">Abrir →</span>
-        </Link>
-      </section>
+      <BonusCards mostrarTitulo={false} />
 
       <section className="gaveta-card gaveta-stack-sm">
         <button

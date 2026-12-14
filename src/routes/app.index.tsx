@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
+import { BonusCards } from "@/components/app/BonusCards";
 import { InstallBanner } from "@/components/app/InstallBanner";
 import { CICLOS, encontroPorNumero } from "@/data/encontros";
 import { useGaveta } from "@/lib/gaveta/context";
@@ -139,6 +140,8 @@ function AppHoje() {
           </div>
         </div>
       )}
+
+      <BonusCards />
 
       <p className="gaveta-soft-note">
         Sem cobrança. Se uma noite passar em branco, o encontro continua esperando por você.
