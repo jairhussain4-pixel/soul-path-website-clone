@@ -812,11 +812,17 @@ function Index() {
 
             <div className="res nv nar">
               <p>
-                <strong>Resumo de tudo que vem no 52 Encontros com Jesus para Homens:</strong>
+                <strong>
+                  Tudo o que você levaria meses para montar sozinho, pronto para esta noite:
+                </strong>
               </p>
               <p>
                 52 encontros prontos + Guia da Gaveta + 30 Conversas que Todo Homem Adia em Casa +
-                Raio-X da Casa + encontros no app e atualizações no e-mail.
+                Raio-X da Casa + encontros no app e atualizações no e-mail.{" "}
+                <strong>
+                  Sem sermão. Sem improviso. Só 7 minutos, o celular na gaveta e a sua casa de
+                  volta.
+                </strong>
               </p>
             </div>
           </div>
