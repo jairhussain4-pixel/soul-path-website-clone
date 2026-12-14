@@ -606,9 +606,9 @@ function Index() {
               <div className="card split">
                 <div className="split-i">
                   <WebpPicture
-                    alt="Livro 52 Encontros com Jesus para Homens, páginas dos encontros, tablet, celular e a gaveta com o Diário da Gaveta"
+                    alt="52 Encontros com Jesus para Homens, com as páginas dos encontros, o tablet, o app 52 Encontros no celular e a gaveta com o Diário da Gaveta"
                     height={670}
-                    src="/images/52-encontros-mockup-hero.webp"
+                    src="/images/cartao-52-encontros-app.webp"
                     width={1200}
                   />
                 </div>
