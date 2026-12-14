@@ -368,8 +368,8 @@ function Index() {
           <div className="wrap">
             <h2>Veja por dentro um dos encontros que você vai receber</h2>
             <p className="ctr nar">
-              Este é o <strong>Encontro 1: O Pai que Corre ao Encontro</strong> (Lucas 15:11-24),
-              página por página. Os 52 seguem o mesmo padrão.
+              Este é o <strong>Encontro 1: O Pai que Corre: Voltar para Casa de Verdade</strong>{" "}
+              (Lucas 15:11-24), página por página. Os 52 seguem o mesmo padrão.
             </p>
           </div>
 
@@ -515,7 +515,7 @@ function Index() {
             <PlanAnchorCta label="QUERO COMEÇAR ESTA NOITE" />
             <div className="frame">
               <WebpPicture
-                alt="Primeira página do Encontro 1: O Pai que Corre ao Encontro"
+                alt="Primeira página do Encontro 1: O Pai que Corre: Voltar para Casa de Verdade"
                 height={1029}
                 src="/images/52-encontros-pagina-1.webp"
                 width={768}
