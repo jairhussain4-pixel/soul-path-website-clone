@@ -1,8 +1,7 @@
 import { createFileRoute, Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
 
-import { suporteEmail } from "@/config/app";
-import { sairDaGaveta, usePlano, useSessao } from "@/lib/gaveta/auth";
+import { sairDaGaveta, useSessao } from "@/lib/gaveta/auth";
 import { GavetaProvider } from "@/lib/gaveta/context";
 import { appHead } from "@/lib/gaveta/head";
 
@@ -15,14 +14,7 @@ export const Route = createFileRoute("/app")({
 function AppLayout() {
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const { session, carregando: carregandoSessao } = useSessao();
-  const userId = session?.user.id;
-  const {
-    plano,
-    carregando: carregandoPlano,
-    confirmandoCompra,
-    tentarNovamente,
-  } = usePlano(userId);
+  const { email, carregando } = useSessao();
 
   useEffect(() => {
     if (typeof window !== "undefined" && import.meta.env.PROD && "serviceWorker" in navigator) {
@@ -33,12 +25,12 @@ function AppLayout() {
   }, []);
 
   useEffect(() => {
-    if (!carregandoSessao && !session) {
+    if (!carregando && !email) {
       void navigate({ to: "/app/login", replace: true });
     }
-  }, [carregandoSessao, navigate, session]);
+  }, [carregando, email, navigate]);
 
-  if (carregandoSessao || !session) {
+  if (carregando || !email) {
     return (
       <div className="gaveta gaveta-center">
         <p className="gaveta-loading-txt">Abrindo A Gaveta…</p>
@@ -46,77 +38,24 @@ function AppLayout() {
     );
   }
 
-  if (carregandoPlano) {
-    return (
-      <div className="gaveta gaveta-center">
-        <p className="gaveta-loading-txt">Abrindo A Gaveta…</p>
-      </div>
-    );
-  }
-
-  if (confirmandoCompra) {
-    return (
-      <div className="gaveta gaveta-center">
-        <div className="gaveta-card gaveta-status-card">
-          <p className="gaveta-loading-txt">Estamos confirmando a sua compra…</p>
-          <p className="gaveta-muted">Isso leva apenas alguns segundos.</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!plano) {
-    const emailSuporte = suporteEmail();
-    return (
-      <div className="gaveta gaveta-center">
-        <div className="gaveta-card gaveta-status-card">
-          <h1 className="gaveta-h1">Não encontramos uma compra ativa para este e-mail.</h1>
-          <p className="gaveta-muted">
-            Entre com o mesmo e-mail que você usou no checkout. Se a compra foi agora, aguarde um
-            minuto e tente de novo.
-          </p>
-          {emailSuporte && (
-            <p className="gaveta-muted">Precisa de ajuda? Escreva para {emailSuporte}.</p>
-          )}
-          <div className="gaveta-btn-row">
-            <button className="gaveta-btn-gold" onClick={tentarNovamente} type="button">
-              Tentar de novo
-            </button>
-            <button
-              className="gaveta-btn-sec"
-              onClick={async () => {
-                await sairDaGaveta(userId);
-                void navigate({ to: "/app/login", replace: true });
-              }}
-              type="button"
-            >
-              Sair
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  const email = session.user.email ?? "";
-  const sair = async () => {
-    await sairDaGaveta(userId);
+  const sair = () => {
+    sairDaGaveta();
     void navigate({ to: "/app/login", replace: true });
   };
 
   const ehTimer = pathname.startsWith("/app/timer");
 
   return (
-    <GavetaProvider value={{ userId: userId!, email, plano, sair }}>
+    <GavetaProvider value={{ email, sair }}>
       <div className="gaveta">
         {!ehTimer && (
           <header className="gaveta-topbar">
             <Link className="gaveta-brand" to="/app">
               A GAVETA
             </Link>
-            <span className="gaveta-plan-pill">
-              {plano === "completo" ? "Plano Completo" : "Plano Básico"}
-            </span>
+            <button className="gaveta-plan-pill" onClick={sair} type="button">
+              Sair
+            </button>
           </header>
         )}
 

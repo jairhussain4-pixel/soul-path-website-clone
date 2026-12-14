@@ -1,10 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { InstallBanner } from "@/components/app/InstallBanner";
-import { CHECKOUT_COMPLETO_URL } from "@/config/app";
 import { CICLOS, encontroPorNumero } from "@/data/encontros";
 import { useGaveta } from "@/lib/gaveta/context";
-import { estadoHoje, hojeLocal, limiteDoPlano } from "@/lib/gaveta/desbloqueio";
+import { estadoHoje, hojeLocal, TOTAL_ENCONTROS } from "@/lib/gaveta/desbloqueio";
 import { appHead } from "@/lib/gaveta/head";
 import { useProgresso } from "@/lib/gaveta/progresso";
 
@@ -28,11 +27,10 @@ function TituloEmOuro({ texto }: { texto: string }) {
 }
 
 function AppHoje() {
-  const { userId, plano } = useGaveta();
-  const { numeros, dias, carregando } = useProgresso(userId);
+  const { email } = useGaveta();
+  const { numeros, dias, carregando } = useProgresso(email);
   const hoje = hojeLocal();
-  const limite = limiteDoPlano(plano);
-  const estado = estadoHoje({ numeros, dias, hoje, plano });
+  const estado = estadoHoje({ numeros, dias, hoje });
 
   if (carregando) {
     return (
@@ -54,7 +52,7 @@ function AppHoje() {
             <div className="gaveta-card gaveta-hero-card">
               <div className="gaveta-meta-row">
                 <span className="gaveta-badge">
-                  Encontro {estado.numero} de {limite}
+                  Encontro {estado.numero} de {TOTAL_ENCONTROS}
                 </span>
                 {cicloInfo && (
                   <span className="gaveta-muted">
@@ -129,35 +127,16 @@ function AppHoje() {
           );
         })()}
 
-      {estado.tipo === "fim-do-plano" && (
+      {estado.tipo === "fim-da-jornada" && (
         <div className="gaveta-card gaveta-hero-card">
-          {plano === "basico" ? (
-            <>
-              <h1 className="gaveta-h1">Você concluiu os 26 encontros do Plano Básico.</h1>
-              <p className="gaveta-muted">Os encontros 27 a 52 fazem parte do Plano Completo.</p>
-              <div className="gaveta-actions">
-                <a
-                  className="gaveta-btn-gold"
-                  href={CHECKOUT_COMPLETO_URL}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  Ver o Plano Completo
-                </a>
-              </div>
-            </>
-          ) : (
-            <>
-              <h1 className="gaveta-h1">
-                Você concluiu os 52 encontros. Pode reler qualquer um quando quiser.
-              </h1>
-              <div className="gaveta-actions">
-                <Link className="gaveta-btn-sec" to="/app/encontros">
-                  Ver os 52 encontros
-                </Link>
-              </div>
-            </>
-          )}
+          <h1 className="gaveta-h1">
+            Você concluiu os 52 encontros. Pode reler qualquer um quando quiser.
+          </h1>
+          <div className="gaveta-actions">
+            <Link className="gaveta-btn-sec" to="/app/encontros">
+              Ver os 52 encontros
+            </Link>
+          </div>
         </div>
       )}
 

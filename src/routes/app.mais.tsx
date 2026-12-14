@@ -13,20 +13,9 @@ export const Route = createFileRoute("/app/mais")({
 });
 
 function AppMais() {
-  const { email, plano, sair } = useGaveta();
+  const { email, sair } = useGaveta();
   const [mostrarInstalar, setMostrarInstalar] = useState(false);
-  const [saindo, setSaindo] = useState(false);
   const emailSuporte = suporteEmail();
-  const bloqueado = plano === "basico";
-
-  const aoSair = async () => {
-    setSaindo(true);
-    try {
-      await sair();
-    } finally {
-      setSaindo(false);
-    }
-  };
 
   return (
     <div className="gaveta-stack">
@@ -42,7 +31,7 @@ function AppMais() {
             <p className="gaveta-menu-title">Raio-X da Casa</p>
             <p className="gaveta-muted">Espelho simples para escolher por onde começar</p>
           </div>
-          <span className="gaveta-menu-right">{bloqueado ? "🔒 Plano Completo" : "Abrir →"}</span>
+          <span className="gaveta-menu-right">Abrir →</span>
         </Link>
 
         <Link className="gaveta-menu-item" to="/app/conversas">
@@ -50,7 +39,7 @@ function AppMais() {
             <p className="gaveta-menu-title">30 Conversas que Todo Homem Adia em Casa</p>
             <p className="gaveta-muted">Roteiros curtos para falar sem se defender</p>
           </div>
-          <span className="gaveta-menu-right">{bloqueado ? "🔒 Plano Completo" : "Abrir →"}</span>
+          <span className="gaveta-menu-right">Abrir →</span>
         </Link>
 
         <Link className="gaveta-menu-item" to="/app/atualizacoes">
@@ -58,7 +47,7 @@ function AppMais() {
             <p className="gaveta-menu-title">Atualizações</p>
             <p className="gaveta-muted">Novos encontros e materiais no app</p>
           </div>
-          <span className="gaveta-menu-right">{bloqueado ? "🔒 Plano Completo" : "Abrir →"}</span>
+          <span className="gaveta-menu-right">Abrir →</span>
         </Link>
       </section>
 
@@ -88,13 +77,8 @@ function AppMais() {
       )}
 
       <section className="gaveta-card">
-        <button
-          className="gaveta-btn-sec"
-          disabled={saindo}
-          onClick={() => void aoSair()}
-          type="button"
-        >
-          {saindo ? "Saindo…" : "Sair"}
+        <button className="gaveta-btn-sec" onClick={sair} type="button">
+          Sair
         </button>
       </section>
     </div>

@@ -21,8 +21,8 @@ function formatarDataPtBr(dia: string): string {
 }
 
 function AppDiario() {
-  const { userId } = useGaveta();
-  const { entradas, carregando, salvar, apagar } = useDiario(userId);
+  const { email } = useGaveta();
+  const { entradas, carregando, salvar, apagar } = useDiario(email);
   const hoje = hojeLocal();
 
   const [diaAtivo, setDiaAtivo] = useState(hoje);

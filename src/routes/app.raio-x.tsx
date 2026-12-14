@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 
-import { BloqueioPlanoCompleto } from "@/components/app/BloqueioPlanoCompleto";
 import { CONVERSAS } from "@/data/conversas";
 import { encontroPorNumero } from "@/data/encontros";
 import { AREAS, AVISO, ESCALA, PERGUNTAS } from "@/data/raiox";
@@ -40,18 +39,13 @@ function conversaSugerida(nivel: 1 | 2 | 3) {
 }
 
 function AppRaiox() {
-  const { userId, plano } = useGaveta();
-  const ehCompleto = plano === "completo";
-  const { ultimo, carregando, salvar } = useRaiox(userId, ehCompleto);
+  const { email } = useGaveta();
+  const { ultimo, carregando, salvar } = useRaiox(email);
 
   const [refazendo, setRefazendo] = useState(false);
   const [indice, setIndice] = useState(0);
   const [respostas, setRespostas] = useState<Record<number, number | null>>({});
   const [erro, setErro] = useState<string | null>(null);
-
-  if (!ehCompleto) {
-    return <BloqueioPlanoCompleto titulo="Raio-X da Casa" />;
-  }
 
   if (carregando) {
     return (

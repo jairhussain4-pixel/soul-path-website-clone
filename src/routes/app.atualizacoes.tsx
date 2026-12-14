@@ -1,8 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { BloqueioPlanoCompleto } from "@/components/app/BloqueioPlanoCompleto";
 import { ATUALIZACOES } from "@/data/atualizacoes";
-import { useGaveta } from "@/lib/gaveta/context";
 import { appHead } from "@/lib/gaveta/head";
 
 export const Route = createFileRoute("/app/atualizacoes")({
@@ -18,12 +16,6 @@ function formatarDataPtBr(dia: string): string {
 }
 
 function AppAtualizacoes() {
-  const { plano } = useGaveta();
-
-  if (plano !== "completo") {
-    return <BloqueioPlanoCompleto titulo="Atualizações" />;
-  }
-
   return (
     <div className="gaveta-stack">
       <div className="gaveta-crumb-row">

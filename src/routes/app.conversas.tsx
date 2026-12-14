@@ -1,9 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 
-import { BloqueioPlanoCompleto } from "@/components/app/BloqueioPlanoCompleto";
 import { CONVERSAS, NIVEIS } from "@/data/conversas";
-import { useGaveta } from "@/lib/gaveta/context";
 import { appHead } from "@/lib/gaveta/head";
 
 export const Route = createFileRoute("/app/conversas")({
@@ -13,12 +11,7 @@ export const Route = createFileRoute("/app/conversas")({
 });
 
 function AppConversas() {
-  const { plano } = useGaveta();
   const [nivelAtivo, setNivelAtivo] = useState<1 | 2 | 3>(1);
-
-  if (plano !== "completo") {
-    return <BloqueioPlanoCompleto titulo="30 Conversas que Todo Homem Adia em Casa" />;
-  }
 
   const infoNivel = NIVEIS.find((n) => n.nivel === nivelAtivo);
   const lista = CONVERSAS.filter((c) => c.nivel === nivelAtivo);

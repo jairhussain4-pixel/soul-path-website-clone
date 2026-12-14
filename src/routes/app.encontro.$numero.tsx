@@ -3,7 +3,7 @@ import { useState } from "react";
 
 import { encontroPorNumero } from "@/data/encontros";
 import { useGaveta } from "@/lib/gaveta/context";
-import { estadoHoje, hojeLocal, limiteDoPlano } from "@/lib/gaveta/desbloqueio";
+import { estadoHoje, hojeLocal, TOTAL_ENCONTROS } from "@/lib/gaveta/desbloqueio";
 import { appHead } from "@/lib/gaveta/head";
 import { useProgresso } from "@/lib/gaveta/progresso";
 
@@ -26,11 +26,10 @@ function AppEncontroLeitura() {
   const { via } = Route.useSearch();
   const numero = Number(rawNumero);
 
-  const { userId, plano } = useGaveta();
-  const { numeros, dias, concluir } = useProgresso(userId);
+  const { email } = useGaveta();
+  const { numeros, dias, concluir } = useProgresso(email);
   const hoje = hojeLocal();
-  const limite = limiteDoPlano(plano);
-  const estado = estadoHoje({ numeros, dias, hoje, plano });
+  const estado = estadoHoje({ numeros, dias, hoje });
 
   const [confirmarSemTimer, setConfirmarSemTimer] = useState(false);
   const [avisoSalvar, setAvisoSalvar] = useState<string | null>(null);
@@ -38,10 +37,10 @@ function AppEncontroLeitura() {
 
   const enc = Number.isInteger(numero) ? encontroPorNumero(numero) : undefined;
   const maxConcluido = numeros.length ? Math.max(...numeros) : 0;
-  const acessoViaRaiox = via === "raiox" && plano === "completo";
+  const acessoViaRaiox = via === "raiox";
   const liberado =
     Boolean(enc) &&
-    ((numero <= limite &&
+    ((numero <= TOTAL_ENCONTROS &&
       numero <= maxConcluido + 1 &&
       (numero <= maxConcluido || estado.tipo === "disponivel")) ||
       acessoViaRaiox);
@@ -50,9 +49,7 @@ function AppEncontroLeitura() {
     return (
       <div className="gaveta-card gaveta-stack">
         <h1 className="gaveta-h1">Este encontro ainda não abriu.</h1>
-        <p className="gaveta-muted">
-          Os encontros abrem em ordem, um por noite, dentro do seu plano.
-        </p>
+        <p className="gaveta-muted">Os encontros abrem em ordem, um por noite.</p>
         <Link className="gaveta-btn-gold" to="/app">
           Voltar ao encontro de hoje
         </Link>

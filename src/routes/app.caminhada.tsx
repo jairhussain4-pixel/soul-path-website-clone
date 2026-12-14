@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { CICLOS, ENCONTROS, encontroPorNumero } from "@/data/encontros";
 import { useGaveta } from "@/lib/gaveta/context";
-import { estadoHoje, hojeLocal, limiteDoPlano } from "@/lib/gaveta/desbloqueio";
+import { estadoHoje, hojeLocal, TOTAL_ENCONTROS } from "@/lib/gaveta/desbloqueio";
 import { appHead } from "@/lib/gaveta/head";
 import { useProgresso } from "@/lib/gaveta/progresso";
 
@@ -19,10 +19,9 @@ function formatarDataPtBr(dia: string): string {
 }
 
 function AppCaminhada() {
-  const { userId, plano } = useGaveta();
-  const { registros, numeros, dias } = useProgresso(userId);
-  const limite = limiteDoPlano(plano);
-  const estado = estadoHoje({ numeros, dias, hoje: hojeLocal(), plano });
+  const { email } = useGaveta();
+  const { registros, numeros, dias } = useProgresso(email);
+  const estado = estadoHoje({ numeros, dias, hoje: hojeLocal() });
   const atual =
     estado.tipo === "disponivel"
       ? estado.numero
@@ -46,7 +45,7 @@ function AppCaminhada() {
         <div className="gaveta-card">
           <p className="gaveta-muted">Encontro atual</p>
           <p className="gaveta-stat-num">
-            {atual} de {limite}
+            {atual} de {TOTAL_ENCONTROS}
           </p>
         </div>
       </div>
@@ -54,21 +53,16 @@ function AppCaminhada() {
       <section className="gaveta-card gaveta-stack-sm">
         <h2 className="gaveta-h2">Ciclos</h2>
         {CICLOS.map((ciclo) => {
-          const bloqueadoNoBasico = plano === "basico" && ciclo.numero > 2;
           const totalDoCiclo = ENCONTROS.filter((e) => e.ciclo === ciclo.numero).length;
           const feitosNoCiclo = numeros.filter((n) => n >= ciclo.de && n <= ciclo.ate).length;
           const pct = Math.round((feitosNoCiclo / totalDoCiclo) * 100);
 
           return (
-            <div
-              className={bloqueadoNoBasico ? "gaveta-ciclo-row dimmed" : "gaveta-ciclo-row"}
-              key={ciclo.numero}
-            >
+            <div className="gaveta-ciclo-row" key={ciclo.numero}>
               <div className="gaveta-ciclo-head">
                 <span>
                   Ciclo {ciclo.numero} · {ciclo.nome}: {feitosNoCiclo} de {totalDoCiclo}
                 </span>
-                {bloqueadoNoBasico && <span className="gaveta-muted">No Plano Completo</span>}
               </div>
               <div className="gaveta-bar-track">
                 <div className="gaveta-bar-fill" style={{ width: `${pct}%` }} />

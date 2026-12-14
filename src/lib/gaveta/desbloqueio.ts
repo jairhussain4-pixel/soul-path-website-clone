@@ -1,25 +1,30 @@
-// Regras de desbloqueio (puras e testáveis). Mesmas regras do trigger SQL validar_progresso.
-export type Plano = "basico" | "completo";
-export const limiteDoPlano = (p: Plano): number => (p === "completo" ? 52 : 26);
+// Regras de desbloqueio sequencial (1 encontro por dia, até 52 encontros).
+export const TOTAL_ENCONTROS = 52;
 
 export interface Entrada {
   numeros: number[];
   dias: string[];
   hoje: string;
-  plano: Plano;
 }
+
 export type EstadoHoje =
   | { tipo: "disponivel"; numero: number }
   | { tipo: "feito-hoje"; numero: number; proximo: number | null }
-  | { tipo: "fim-do-plano"; feitos: number };
+  | { tipo: "fim-da-jornada"; feitos: number };
 
 /** "hoje" e "dias" no formato AAAA-MM-DD, no fuso do aparelho. */
-export function estadoHoje({ numeros, dias, hoje, plano }: Entrada): EstadoHoje {
+export function estadoHoje({ numeros, dias, hoje }: Entrada): EstadoHoje {
   const feitos = numeros.length ? Math.max(...numeros) : 0;
-  const limite = limiteDoPlano(plano);
-  if (dias.includes(hoje))
-    return { tipo: "feito-hoje", numero: feitos, proximo: feitos < limite ? feitos + 1 : null };
-  if (feitos >= limite) return { tipo: "fim-do-plano", feitos };
+  if (dias.includes(hoje)) {
+    return {
+      tipo: "feito-hoje",
+      numero: feitos,
+      proximo: feitos < TOTAL_ENCONTROS ? feitos + 1 : null,
+    };
+  }
+  if (feitos >= TOTAL_ENCONTROS) {
+    return { tipo: "fim-da-jornada", feitos };
+  }
   return { tipo: "disponivel", numero: feitos + 1 };
 }
 

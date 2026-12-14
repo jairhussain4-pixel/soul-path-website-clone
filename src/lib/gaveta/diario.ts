@@ -1,7 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect } from "react";
 
-import { getSupabase } from "@/lib/supabase";
+import { normalizarEmail } from "@/lib/gaveta/auth";
 
 export interface EntradaDiario {
   dia: string;
@@ -10,139 +9,42 @@ export interface EntradaDiario {
   atualizado_em: string;
 }
 
-interface PendenciaDiario {
-  acao: "upsert" | "delete";
-  dia: string;
-  numero: number | null;
-  texto: string;
-  atualizado_em: string;
-}
+const chaveDiario = (email: string) => `gaveta:diario:${normalizarEmail(email)}`;
 
-const chaveDiario = (userId: string) => `gaveta:diario:${userId}`;
-const chavePendentes = (userId: string) => `gaveta:diario-pendentes:${userId}`;
-
-function lerLocal<T>(chave: string): T[] {
+function lerLocal(email: string): EntradaDiario[] {
   if (typeof window === "undefined") return [];
   try {
-    const raw = window.localStorage.getItem(chave);
+    const raw = window.localStorage.getItem(chaveDiario(email));
     if (!raw) return [];
     const parsed = JSON.parse(raw) as unknown;
-    return Array.isArray(parsed) ? (parsed as T[]) : [];
+    if (!Array.isArray(parsed)) return [];
+    return (parsed as EntradaDiario[])
+      .filter((e) => typeof e?.dia === "string" && typeof e?.texto === "string")
+      .sort((a, b) => b.dia.localeCompare(a.dia));
   } catch {
     return [];
   }
 }
 
-function salvarLocal<T>(chave: string, lista: T[]) {
+function salvarLocal(email: string, lista: EntradaDiario[]) {
   if (typeof window === "undefined") return;
   try {
-    window.localStorage.setItem(chave, JSON.stringify(lista));
+    window.localStorage.setItem(chaveDiario(email), JSON.stringify(lista));
   } catch {
     // Ignora falha de localStorage
   }
 }
 
-function aplicarPendencias(base: EntradaDiario[], pendentes: PendenciaDiario[]): EntradaDiario[] {
-  const mapa = new Map<string, EntradaDiario>();
-  for (const item of base) {
-    mapa.set(item.dia, item);
-  }
-  for (const p of pendentes) {
-    if (p.acao === "delete") {
-      mapa.delete(p.dia);
-    } else {
-      mapa.set(p.dia, {
-        dia: p.dia,
-        numero: p.numero,
-        texto: p.texto,
-        atualizado_em: p.atualizado_em,
-      });
-    }
-  }
-  return Array.from(mapa.values()).sort((a, b) => b.dia.localeCompare(a.dia));
-}
-
-export async function sincronizarDiario(userId: string): Promise<void> {
-  const supabase = getSupabase();
-  if (!supabase) return;
-  const pendentes = lerLocal<PendenciaDiario>(chavePendentes(userId));
-  if (pendentes.length === 0) return;
-
-  const restantes: PendenciaDiario[] = [];
-  for (const p of pendentes) {
-    if (p.acao === "delete") {
-      const { error } = await supabase
-        .from("diario")
-        .delete()
-        .eq("user_id", userId)
-        .eq("dia", p.dia);
-      if (error) restantes.push(p);
-    } else {
-      const { error } = await supabase.from("diario").upsert(
-        {
-          user_id: userId,
-          dia: p.dia,
-          numero: p.numero,
-          texto: p.texto,
-          atualizado_em: p.atualizado_em,
-        },
-        { onConflict: "user_id,dia" },
-      );
-      if (error) restantes.push(p);
-    }
-  }
-  salvarLocal(chavePendentes(userId), restantes);
-}
-
-async function buscarDiario(userId: string): Promise<EntradaDiario[]> {
-  const local = lerLocal<EntradaDiario>(chaveDiario(userId));
-  const pendentes = lerLocal<PendenciaDiario>(chavePendentes(userId));
-  const supabase = getSupabase();
-  if (!supabase) {
-    return aplicarPendencias(local, pendentes);
-  }
-
-  await sincronizarDiario(userId);
-  const { data, error } = await supabase
-    .from("diario")
-    .select("dia, numero, texto, atualizado_em")
-    .order("dia", { ascending: false });
-
-  if (error || !data) {
-    return aplicarPendencias(local, pendentes);
-  }
-
-  const remoto: EntradaDiario[] = data.map((row) => ({
-    dia: String(row.dia),
-    numero: typeof row.numero === "number" ? row.numero : null,
-    texto: String(row.texto),
-    atualizado_em: String(row.atualizado_em),
-  }));
-  const combinado = aplicarPendencias(remoto, lerLocal<PendenciaDiario>(chavePendentes(userId)));
-  salvarLocal(chaveDiario(userId), combinado);
-  return combinado;
-}
-
-export function useDiario(userId: string | undefined) {
+export function useDiario(email: string | undefined) {
   const queryClient = useQueryClient();
+  const chaveEmail = email ? normalizarEmail(email) : undefined;
 
   const query = useQuery({
-    queryKey: ["gaveta", "diario", userId],
-    enabled: Boolean(userId),
-    queryFn: () => buscarDiario(userId!),
-    initialData: () => (userId ? lerLocal<EntradaDiario>(chaveDiario(userId)) : []),
+    queryKey: ["gaveta", "diario", chaveEmail],
+    enabled: Boolean(chaveEmail),
+    queryFn: () => Promise.resolve(chaveEmail ? lerLocal(chaveEmail) : []),
+    initialData: () => (chaveEmail ? lerLocal(chaveEmail) : []),
   });
-
-  useEffect(() => {
-    if (!userId || typeof window === "undefined") return;
-    const aoFicarOnline = () => {
-      void sincronizarDiario(userId).then(() =>
-        queryClient.invalidateQueries({ queryKey: ["gaveta", "diario", userId] }),
-      );
-    };
-    window.addEventListener("online", aoFicarOnline);
-    return () => window.removeEventListener("online", aoFicarOnline);
-  }, [queryClient, userId]);
 
   const salvar = useMutation({
     mutationFn: async ({
@@ -154,94 +56,43 @@ export function useDiario(userId: string | undefined) {
       numero: number | null;
       texto: string;
     }) => {
-      if (!userId) throw new Error("Sessão inválida.");
+      if (!chaveEmail) {
+        throw new Error("Entre com o seu e-mail para guardar no diário.");
+      }
       const limpo = texto.trim().slice(0, 280);
-      if (!limpo) throw new Error("Escreva uma frase antes de guardar.");
-      const agora = new Date().toISOString();
-
-      const atual = lerLocal<EntradaDiario>(chaveDiario(userId));
-      const entrada: EntradaDiario = { dia, numero, texto: limpo, atualizado_em: agora };
-      salvarLocal(chaveDiario(userId), aplicarPendencias(atual, [{ acao: "upsert", ...entrada }]));
-
-      const supabase = getSupabase();
-      if (!supabase || (typeof navigator !== "undefined" && !navigator.onLine)) {
-        const pendentes = lerLocal<PendenciaDiario>(chavePendentes(userId)).filter(
-          (p) => p.dia !== dia,
-        );
-        pendentes.push({ acao: "upsert", ...entrada });
-        salvarLocal(chavePendentes(userId), pendentes);
-        return;
+      if (!limpo) {
+        throw new Error("Escreva uma frase antes de guardar.");
       }
-
-      const { error } = await supabase.from("diario").upsert(
-        {
-          user_id: userId,
-          dia,
-          numero,
-          texto: limpo,
-          atualizado_em: agora,
-        },
-        { onConflict: "user_id,dia" },
-      );
-
-      if (error) {
-        const pendentes = lerLocal<PendenciaDiario>(chavePendentes(userId)).filter(
-          (p) => p.dia !== dia,
-        );
-        pendentes.push({ acao: "upsert", ...entrada });
-        salvarLocal(chavePendentes(userId), pendentes);
-      }
+      const atual = lerLocal(chaveEmail).filter((e) => e.dia !== dia);
+      const entrada: EntradaDiario = {
+        dia,
+        numero,
+        texto: limpo,
+        atualizado_em: new Date().toISOString(),
+      };
+      const proximo = [entrada, ...atual].sort((a, b) => b.dia.localeCompare(a.dia));
+      salvarLocal(chaveEmail, proximo);
+      return proximo;
     },
-    onSuccess: () => {
-      if (userId) {
-        void queryClient.invalidateQueries({ queryKey: ["gaveta", "diario", userId] });
+    onSuccess: (proximo) => {
+      if (chaveEmail) {
+        queryClient.setQueryData(["gaveta", "diario", chaveEmail], proximo);
       }
     },
   });
 
   const apagar = useMutation({
     mutationFn: async (dia: string) => {
-      if (!userId) throw new Error("Sessão inválida.");
-      const atual = lerLocal<EntradaDiario>(chaveDiario(userId));
-      salvarLocal(
-        chaveDiario(userId),
-        atual.filter((e) => e.dia !== dia),
-      );
-
-      const supabase = getSupabase();
-      if (!supabase || (typeof navigator !== "undefined" && !navigator.onLine)) {
-        const pendentes = lerLocal<PendenciaDiario>(chavePendentes(userId)).filter(
-          (p) => p.dia !== dia,
-        );
-        pendentes.push({
-          acao: "delete",
-          dia,
-          numero: null,
-          texto: "",
-          atualizado_em: new Date().toISOString(),
-        });
-        salvarLocal(chavePendentes(userId), pendentes);
-        return;
+      if (!chaveEmail) {
+        throw new Error("Entre com o seu e-mail para apagar esta linha.");
       }
-
-      const { error } = await supabase.from("diario").delete().eq("user_id", userId).eq("dia", dia);
-      if (error) {
-        const pendentes = lerLocal<PendenciaDiario>(chavePendentes(userId)).filter(
-          (p) => p.dia !== dia,
-        );
-        pendentes.push({
-          acao: "delete",
-          dia,
-          numero: null,
-          texto: "",
-          atualizado_em: new Date().toISOString(),
-        });
-        salvarLocal(chavePendentes(userId), pendentes);
-      }
+      const proximo = lerLocal(chaveEmail).filter((e) => e.dia !== dia);
+      salvarLocal(chaveEmail, proximo);
+      return proximo;
     },
-    onSuccess: () => {
-      if (userId) {
-        void queryClient.invalidateQueries({ queryKey: ["gaveta", "diario", userId] });
+    onSuccess: (proximo) => {
+      if (chaveEmail) {
+        queryClient.setQueryData(["gaveta", "diario", chaveEmail], proximo);
       }
     },
   });

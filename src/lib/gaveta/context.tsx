@@ -1,12 +1,8 @@
 import { createContext, useContext } from "react";
 
-import type { Plano } from "@/lib/gaveta/desbloqueio";
-
 export interface GavetaContextValue {
-  userId: string;
   email: string;
-  plano: Plano;
-  sair: () => Promise<void>;
+  sair: () => void;
 }
 
 const GavetaContext = createContext<GavetaContextValue | null>(null);

@@ -1,11 +1,11 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter, rootRouteId } from "@tanstack/react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
-import { appConfigurado, CHECKOUT_COMPLETO_URL } from "@/config/app";
+import { entrarNaGaveta, lerEmailSalvo, normalizarEmail, sairDaGaveta } from "@/lib/gaveta/auth";
 import { routeTree } from "@/routeTree.gen";
 
-describe("Rotas e configuração do app A Gaveta", () => {
+describe("Rotas e acesso simples do app A Gaveta", () => {
   it("resolve todas as rotas /app/* e mantém /app/login fora do layout autenticado", () => {
     const router = createRouter({
       routeTree,
@@ -36,8 +36,33 @@ describe("Rotas e configuração do app A Gaveta", () => {
     expect(loginMatches.some((m) => m.routeId === "/app")).toBe(false);
   });
 
-  it("mantém o modo de configuração pendente com placeholders e link do Plano Completo", () => {
-    expect(appConfigurado()).toBe(false);
-    expect(CHECKOUT_COMPLETO_URL).toBe("https://pay.cakto.com.br/nambdke");
+  it("normaliza e guarda o e-mail no localStorage sem código de verificação", () => {
+    const store = new Map<string, string>();
+    const storageMock: Storage = {
+      get length() {
+        return store.size;
+      },
+      clear: () => store.clear(),
+      getItem: (key: string) => store.get(key) ?? null,
+      key: (index: number) => Array.from(store.keys())[index] ?? null,
+      removeItem: (key: string) => {
+        store.delete(key);
+      },
+      setItem: (key: string, value: string) => {
+        store.set(key, value);
+      },
+    };
+    vi.stubGlobal("localStorage", storageMock);
+
+    try {
+      expect(normalizarEmail("  Joao@Exemplo.COM ")).toBe("joao@exemplo.com");
+      expect(() => entrarNaGaveta("invalido")).toThrow("Digite um e-mail válido.");
+      expect(entrarNaGaveta("  Joao@Exemplo.COM ")).toBe("joao@exemplo.com");
+      expect(lerEmailSalvo()).toBe("joao@exemplo.com");
+      sairDaGaveta();
+      expect(lerEmailSalvo()).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

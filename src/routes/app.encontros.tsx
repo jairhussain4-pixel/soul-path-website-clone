@@ -3,7 +3,7 @@ import { useState } from "react";
 
 import { CICLOS, ENCONTROS } from "@/data/encontros";
 import { useGaveta } from "@/lib/gaveta/context";
-import { cicloDe, estadoHoje, hojeLocal, limiteDoPlano } from "@/lib/gaveta/desbloqueio";
+import { cicloDe, estadoHoje, hojeLocal } from "@/lib/gaveta/desbloqueio";
 import { appHead } from "@/lib/gaveta/head";
 import { useProgresso } from "@/lib/gaveta/progresso";
 
@@ -14,10 +14,9 @@ export const Route = createFileRoute("/app/encontros")({
 });
 
 function AppEncontros() {
-  const { userId, plano } = useGaveta();
-  const { numeros, dias } = useProgresso(userId);
-  const limite = limiteDoPlano(plano);
-  const estado = estadoHoje({ numeros, dias, hoje: hojeLocal(), plano });
+  const { email } = useGaveta();
+  const { numeros, dias } = useProgresso(email);
+  const estado = estadoHoje({ numeros, dias, hoje: hojeLocal() });
   const maxFeito = numeros.length ? Math.max(...numeros) : 0;
   const cicloAtual =
     estado.tipo === "disponivel" ? cicloDe(estado.numero) : cicloDe(Math.max(1, maxFeito));
@@ -52,10 +51,9 @@ function AppEncontros() {
               <ul className="gaveta-enc-list">
                 {lista.map((enc) => {
                   const concluido = numeros.includes(enc.numero);
-                  const foraDoPlano = enc.numero > limite;
                   const disponivelHoje =
                     estado.tipo === "disponivel" && estado.numero === enc.numero;
-                  const liberado = !foraDoPlano && (concluido || disponivelHoje);
+                  const liberado = concluido || disponivelHoje;
 
                   const conteudoLinha = (
                     <div className="gaveta-enc-row">
@@ -70,12 +68,10 @@ function AppEncontros() {
                       <div className="gaveta-enc-state">
                         {concluido ? (
                           <span className="gaveta-state-done">✓</span>
-                        ) : foraDoPlano ? (
-                          <span className="gaveta-state-lock">🔒 Plano Completo</span>
                         ) : disponivelHoje ? (
                           <span className="gaveta-state-next">Hoje</span>
                         ) : (
-                          <span className="gaveta-state-lock">🔒 abre depois do anterior</span>
+                          <span className="gaveta-state-lock">abre depois do anterior</span>
                         )}
                       </div>
                     </div>

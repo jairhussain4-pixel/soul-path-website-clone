@@ -38,11 +38,11 @@ function AppTimer() {
   const { numero: rawNumero } = Route.useParams();
   const numero = Number(rawNumero);
 
-  const { userId, plano } = useGaveta();
-  const { numeros, dias, carregando, concluir } = useProgresso(userId);
-  const { salvar: salvarDiario } = useDiario(userId);
+  const { email } = useGaveta();
+  const { numeros, dias, carregando, concluir } = useProgresso(email);
+  const { salvar: salvarDiario } = useDiario(email);
   const hoje = hojeLocal();
-  const estado = estadoHoje({ numeros, dias, hoje, plano });
+  const estado = estadoHoje({ numeros, dias, hoje });
 
   const enc = Number.isInteger(numero) ? encontroPorNumero(numero) : undefined;
   const validoHoje = estado.tipo === "disponivel" && estado.numero === numero && Boolean(enc);
