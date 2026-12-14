@@ -272,7 +272,7 @@ export const CICLOS_ENCONTROS = [
 export const FAQ_ITENS = [
   [
     "1. Como e quando eu recebo o acesso?",
-    `Logo depois da confirmação do pagamento, que no Pix é em segundos, você recebe um e-mail com o acesso à área de membros e aos PDFs do 52 Encontros com Jesus para Homens. Se não aparecer em alguns minutos, olhe o spam ou a aba Promoções. Se mesmo assim não chegar, escreva para ${LEGAL_CONFIG.emailSuporte} e resolvemos.`,
+    `Logo depois da confirmação do pagamento, que no Pix é em segundos, você recebe um e-mail com o acesso à área de membros e aos PDFs do 52 Encontros com Jesus para Homens. No Plano Completo, também recebe tudo pelo e-mail e dentro do app 52 Encontros, por onde chegam as atualizações. Se não aparecer em alguns minutos, olhe o spam ou a aba Promoções. Se mesmo assim não chegar, escreva para ${LEGAL_CONFIG.emailSuporte} e resolvemos.`,
   ],
   [
     "2. Preciso ser pastor ou saber pregar?",
@@ -284,11 +284,11 @@ export const FAQ_ITENS = [
   ],
   [
     "4. E se eu falhar uma semana?",
-    "Segue na próxima. Aqui não existe atraso nem pilha de leitura: você abre o encontro da semana em que está e pronto. O Calendário das 52 Noites (Plano Completo) foi feito para recomeçar sem culpa.",
+    "Segue na próxima. Aqui não existe atraso nem pilha de leitura: você abre o encontro da semana em que está no PDF ou dentro do app 52 Encontros e recomeça sem culpa.",
   ],
   [
     "5. Como a esposa entrega o acesso ao marido?",
-    "O acesso chega no e-mail de quem comprou. Você pode encaminhar esse e-mail para ele com um recado curto, ou comprar já com o e-mail dele no checkout. Se quiser, imprima o Cartão-Convite (bônus do Plano Completo) e deixe na mesa de cabeceira. Ele abre quando quiser, no ritmo dele.",
+    "O acesso chega no e-mail de quem comprou. Você pode encaminhar esse e-mail para ele com um recado curto, ou comprar já com o e-mail dele no checkout. Se quiser, imprima o Encontro 1 e deixe na mesa de cabeceira. Ele abre quando quiser, no ritmo dele.",
   ],
   [
     "6. Posso fazer sozinho, a dois ou com os filhos?",
@@ -296,7 +296,7 @@ export const FAQ_ITENS = [
   ],
   [
     "7. Qual a diferença entre os planos?",
-    "O Plano Básico traz 26 encontros (6 meses) e o Guia da Gaveta. O Plano Completo traz os 52 Encontros com Jesus (1 ano), o Guia da Gaveta, as 20 Perguntas para Abrir a Conversa em Casa, o Cartão-Convite e o Calendário das 52 Noites.",
+    "O Plano Básico traz 26 encontros (6 meses) e o Guia da Gaveta. O Plano Completo traz os 52 Encontros com Jesus (1 ano), o Guia da Gaveta, as 30 Conversas que Todo Homem Adia em Casa, o Raio-X da Casa (teste privado) e os encontros no app 52 Encontros com atualizações no e-mail.",
   ],
   [
     "8. É impresso ou digital? Qual tradução da Bíblia?",

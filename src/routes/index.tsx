@@ -552,8 +552,8 @@ function Index() {
                   <li>
                     <b aria-hidden="true">3</b>
                     <span>
-                      Se quiser, imprima o Cartão-Convite (bônus do Plano Completo) e deixe na mesa
-                      de cabeceira.
+                      Se quiser, imprima o Encontro 1 e deixe na mesa de cabeceira com um bilhete
+                      seu.
                     </span>
                   </li>
                 </ol>
@@ -617,8 +617,7 @@ function Index() {
                   <p className="mt">
                     Cada encontro tem 2 páginas: a cena de Jesus recontada, versículo-chave, 1
                     pergunta, oração escrita, frase da semana e o Método da Gaveta. Tudo também no
-                    app 52 Encontros no seu celular, com lembrete da hora da gaveta, cronômetro de 7
-                    minutos e Diário da Gaveta.
+                    app 52 Encontros no seu celular, com cronômetro de 7 minutos e Diário da Gaveta.
                   </p>
                 </div>
               </div>
@@ -715,12 +714,15 @@ function Index() {
         {/* Secção 6: Bônus */}
         <section className="sec bge cv" id="d7">
           <div className="wrap">
-            <h2>Não para por aí: no Plano Completo você também recebe 3 bônus exclusivos</h2>
+            <h2>
+              Não para por aí: no Plano Ano Completo{" "}
+              <span className="hl">você também recebe 3 bônus exclusivos</span>
+            </h2>
             <div className="bonus-all">
               <WebpPicture
-                alt="Os 3 bônus juntos: 20 Perguntas para Abrir a Conversa em Casa, Cartão-Convite e Calendário das 52 Noites"
+                alt="Os 3 bônus juntos: 30 Conversas que Todo Homem Adia em Casa, Raio-X da Casa e Encontros no App + Atualizações no E-mail"
                 height={373}
-                src="/images/52-encontros-bonus-geral.webp"
+                src="/images/52-encontros-bonus-conjunto.webp"
                 width={669}
               />
             </div>
@@ -730,17 +732,29 @@ function Index() {
                 <span className="bb">BÔNUS 1</span>
                 <div className="bonus-i">
                   <WebpPicture
-                    alt="Livro 20 Perguntas para Abrir a Conversa em Casa, com cartões de perguntas e celular"
+                    alt="Livro 30 Conversas que Todo Homem Adia em Casa, com as folhas dos 3 níveis (Confessar, Consertar e Voltar) e um tablet com um roteiro de conversa"
                     height={373}
-                    src="/images/52-encontros-bonus-20-perguntas.webp"
+                    src="/images/52-encontros-bonus-1-30-conversas.webp"
                     width={669}
                   />
                 </div>
-                <h3>20 Perguntas para Abrir a Conversa em Casa</h3>
+                <h3>30 Conversas que Todo Homem Adia em Casa</h3>
                 <p>
-                  Perguntas curtas e leves para fazer à mesa ou na cama, depois do encontro. Servem
-                  para quem não sabe como puxar assunto sobre fé em casa, sem constrangimento e sem
-                  expor ninguém.
+                  <strong>Ele chega em casa, diz &apos;tá tudo bem&apos;... e se tranca no celular.</strong>{" "}
+                  A dívida que não fecha e que ela nem sabe. A pornografia escondida numa aba aberta.
+                  Os olhos presos em outras mulheres na tela, enquanto{" "}
+                  <strong>a mulher que espera por ele dorme sozinha do outro lado da cama</strong>.
+                  O filho chama, e ouve &apos;já vou&apos;. Um &apos;já vou&apos; que nunca chega.
+                </p>
+                <p>
+                  <strong>Em muita casa é assim. E quase nenhum homem tem coragem de falar.</strong>
+                </p>
+                <p>
+                  Aqui estão <strong>30 roteiros prontos para abrir essas conversas</strong>: com
+                  Deus, com a esposa e com os filhos. Com a Bíblia na mão, sem expor ninguém e sem
+                  improvisar. 3 níveis: <strong>Confessar</strong> (o que está escondido),{" "}
+                  <strong>Consertar</strong> (a esposa e o dinheiro) e <strong>Voltar</strong> (os
+                  filhos e a casa).
                 </p>
               </article>
 
@@ -748,17 +762,24 @@ function Index() {
                 <span className="bb">BÔNUS 2</span>
                 <div className="bonus-i">
                   <WebpPicture
-                    alt="Cartão-Convite para imprimir: Topa 7 minutos comigo hoje?"
+                    alt="Telas do Raio-X da Casa no celular: uma pergunta do teste, a tela inicial do teste privado e o resultado com as áreas e o encontro recomendado"
                     height={373}
-                    src="/images/52-encontros-bonus-cartao-convite.webp"
+                    src="/images/52-encontros-bonus-2-raio-x.webp"
                     width={669}
                   />
                 </div>
-                <h3>Cartão-Convite para Imprimir</h3>
+                <h3>Raio-X da Casa (teste privado, só você vê)</h3>
                 <p>
-                  Um cartão pronto para imprimir (ou enviar por mensagem) com o convite: &quot;Topa
-                  7 minutos comigo hoje?&quot;. Ótimo para deixar na mesa de cabeceira ou para
-                  presentear.
+                  <strong>Ele acha que está tudo sob controle.</strong> Até o dia em que a esposa
+                  para de perguntar como foi o dia. Até o filho parar de chamar.{" "}
+                  <strong>A distância não chega de uma vez. Chega uma noite de cada vez.</strong>
+                </p>
+                <p>
+                  Este teste rápido você responde sozinho, no app, e{" "}
+                  <strong>ninguém vê o resultado além de você</strong>. No final, aparece{" "}
+                  <strong>onde a sua casa está mais longe de você</strong>: casamento, filhos,
+                  dinheiro, olhar, oração e tela à noite. E também{" "}
+                  <strong>por qual encontro e qual conversa começar ainda esta semana</strong>.
                 </p>
               </article>
 
@@ -766,17 +787,25 @@ function Index() {
                 <span className="bb">BÔNUS 3</span>
                 <div className="bonus-i">
                   <WebpPicture
-                    alt="Calendário das 52 Noites, impresso e no celular"
+                    alt="Celular com o app 52 Encontros aberto no encontro da semana, com o cronômetro de 7 minutos, e uma caixa de e-mail com a mensagem Seu encontro da semana chegou e o PDF em anexo"
                     height={373}
-                    src="/images/52-encontros-bonus-calendario-52-noites.webp"
+                    src="/images/52-encontros-bonus-3-app-email.webp"
                     width={669}
                   />
                 </div>
-                <h3>Calendário das 52 Noites (sem culpa)</h3>
+                <h3>Encontros no App + Atualizações no E-mail</h3>
                 <p>
-                  Uma folha para imprimir ou usar no celular, onde você marca as noites feitas.
-                  Semana em branco não conta contra você: o calendário foi feito para recomeçar, não
-                  para cobrar.
+                  <strong>
+                    O celular que hoje rouba as suas noites vai passar a trabalhar a seu favor.
+                  </strong>{" "}
+                  É nele que o encontro da semana se abre, com o cronômetro de 7 minutos e o Diário
+                  da Gaveta. Quando acaba,{" "}
+                  <strong>ele vai para a gaveta, e você fica com quem importa.</strong>
+                </p>
+                <p>
+                  Tudo chega no seu e-mail e fica guardado no app 52 Encontros, sem procurar nada.
+                  Quando sair encontro novo, material de apoio ou atualização,{" "}
+                  <strong>ele aparece no app e no seu e-mail, sem custo extra.</strong>
                 </p>
               </article>
             </div>
@@ -786,9 +815,8 @@ function Index() {
                 <strong>Resumo de tudo que vem no 52 Encontros com Jesus para Homens:</strong>
               </p>
               <p>
-                52 encontros prontos + Guia da Gaveta + 20 Perguntas para Abrir a Conversa +
-                Cartão-Convite + Calendário das 52 Noites, tudo com acesso imediato por e-mail e
-                área de membros.
+                52 encontros prontos + Guia da Gaveta + 30 Conversas que Todo Homem Adia em Casa +
+                Raio-X da Casa + encontros no app e atualizações no e-mail.
               </p>
             </div>
           </div>
@@ -822,13 +850,13 @@ function Index() {
                     <strong>NÃO RECEBE:</strong> Encontros 27 a 52
                   </li>
                   <li className="no">
-                    <strong>NÃO RECEBE:</strong> Bônus 1: 20 Perguntas para Abrir a Conversa em Casa
+                    <strong>NÃO RECEBE:</strong> Bônus 1: 30 Conversas que Todo Homem Adia em Casa
                   </li>
                   <li className="no">
-                    <strong>NÃO RECEBE:</strong> Bônus 2: Cartão-Convite para Imprimir
+                    <strong>NÃO RECEBE:</strong> Bônus 2: Raio-X da Casa
                   </li>
                   <li className="no">
-                    <strong>NÃO RECEBE:</strong> Bônus 3: Calendário das 52 Noites
+                    <strong>NÃO RECEBE:</strong> Bônus 3: Encontros no App + Atualizações no E-mail
                   </li>
                 </ul>
                 <p className="price">
@@ -873,13 +901,14 @@ function Index() {
                   </li>
                   <li>Guia da Gaveta completo</li>
                   <li>
-                    <strong>Bônus 1:</strong> 20 Perguntas para Abrir a Conversa em Casa
+                    <strong>Bônus 1:</strong> 30 Conversas que Todo Homem Adia em Casa
                   </li>
                   <li>
-                    <strong>Bônus 2:</strong> Cartão-Convite para Imprimir
+                    <strong>Bônus 2:</strong> Raio-X da Casa (teste privado)
                   </li>
                   <li>
-                    <strong>Bônus 3:</strong> Calendário das 52 Noites (sem culpa)
+                    <strong>Bônus 3:</strong> Encontros no App + Atualizações no E-mail, sem custo
+                    extra
                   </li>
                   <li>Acesso por e-mail e área de membros</li>
                 </ul>
@@ -977,7 +1006,9 @@ function Index() {
                 <b aria-hidden="true">II</b>
                 <span>
                   Na hora, recebe no <strong>e-mail</strong> o acesso à área de membros e aos PDFs do{" "}
-                  <strong>52 Encontros com Jesus para Homens</strong>.
+                  <strong>52 Encontros com Jesus para Homens</strong>. No{" "}
+                  <strong>Plano Completo</strong>, também recebe tudo no{" "}
+                  <strong>app 52 Encontros</strong> e as atualizações no e-mail.
                 </span>
               </li>
               <li>
