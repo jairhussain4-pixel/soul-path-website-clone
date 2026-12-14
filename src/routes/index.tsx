@@ -615,9 +615,10 @@ function Index() {
                 <div>
                   <h3>52 Encontros Prontos (1 por semana, 1 ano completo)</h3>
                   <p className="mt">
-                    Cada encontro tem duas páginas e cabe em cerca de 7 minutos: a cena de Jesus
-                    recontada, uma pergunta, uma oração escrita, uma frase para a semana e a
-                    instrução do Método da Gaveta.
+                    Cada encontro tem 2 páginas: a cena de Jesus recontada, versículo-chave, 1
+                    pergunta, oração escrita, frase da semana e o Método da Gaveta. Tudo também no
+                    app 52 Encontros no seu celular, com lembrete da hora da gaveta, cronômetro de 7
+                    minutos e Diário da Gaveta.
                   </p>
                 </div>
               </div>
