@@ -1,0 +1,6 @@
+# Só as funções; o resto da config do projeto fica no Supabase.
+[functions.cakto-webhook]
+verify_jwt = false
+
+[functions.solicitar-codigo]
+verify_jwt = false

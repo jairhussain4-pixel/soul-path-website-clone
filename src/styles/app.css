@@ -1,0 +1,964 @@
+.gaveta,
+.gaveta-timer-screen {
+  --serif: "Cinzel", "Cinzel Fb", Georgia, serif;
+  --sans: "Albert Sans", "Albert Fb", system-ui, -apple-system, sans-serif;
+  font-family: var(--sans);
+  color: #f6efe2;
+  -webkit-font-smoothing: antialiased;
+}
+
+.gaveta {
+  min-height: 100dvh;
+  background: linear-gradient(180deg, #0a0e1a 0%, #111a2e 100%);
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+}
+
+.gaveta-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.gaveta-loading-txt {
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  color: #e2b85b;
+  margin: 0;
+  text-align: center;
+}
+
+.gaveta-login-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px calc(32px + env(safe-area-inset-bottom));
+}
+
+.gaveta-login-box {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gaveta-login-title {
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 6vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  margin: 0 0 6px;
+  color: #f6efe2;
+}
+
+.gaveta-login-sub {
+  text-align: center;
+  margin: 0 0 18px;
+}
+
+.gaveta-login-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.gaveta-login-tip {
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #b7c2d6;
+  margin: 0;
+}
+
+.gaveta-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  background: rgba(10, 14, 26, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(212, 169, 77, 0.22);
+}
+
+.gaveta-brand {
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #e2b85b;
+  text-decoration: none;
+}
+
+.gaveta-plan-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(212, 169, 77, 0.14);
+  border: 1px solid rgba(212, 169, 77, 0.35);
+  color: #f1d48a;
+}
+
+.gaveta-main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 18px 16px 28px;
+}
+
+.gaveta-main-timer {
+  max-width: 100%;
+  padding: 0;
+}
+
+.gaveta-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  background: rgba(10, 14, 26, 0.97);
+  border-top: 1px solid rgba(212, 169, 77, 0.28);
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+  backdrop-filter: blur(10px);
+}
+
+.gaveta-nav-item {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  color: #b7c2d6;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 6px 4px;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.gaveta-nav-item.active {
+  color: #f1d48a;
+  background: rgba(212, 169, 77, 0.14);
+}
+
+.gaveta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gaveta-stack-sm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gaveta-row-between,
+.gaveta-crumb-row,
+.gaveta-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gaveta-card {
+  background: #1a2540;
+  border: 1px solid rgba(212, 169, 77, 0.28);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.gaveta-welcome {
+  border-color: rgba(212, 169, 77, 0.55);
+  background: rgba(212, 169, 77, 0.12);
+}
+
+.gaveta-status-card,
+.gaveta-lock-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gaveta-paper {
+  background: #f8edcf;
+  color: #1d1810;
+  border-radius: 16px;
+  padding: 20px 18px;
+  border: 1px solid rgba(182, 134, 42, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.gaveta-paper-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7a5815;
+  margin: 0 0 8px;
+}
+
+.gaveta-paper-h2 {
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  color: #1d1810;
+  margin: 0 0 12px;
+}
+
+.gaveta-paper-text {
+  font-size: 1.125rem;
+  line-height: 1.72;
+  color: #1d1810;
+  margin: 0 0 12px;
+}
+
+.gaveta-paper-text:last-child {
+  margin-bottom: 0;
+}
+
+.gaveta-prayer {
+  margin-top: 12px;
+  padding-left: 14px;
+  border-left: 3px solid #b6862a;
+}
+
+.gaveta-section-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #e2b85b;
+  margin: 0;
+}
+
+.gaveta-h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.375rem, 5vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #f6efe2;
+  margin: 0;
+}
+
+.gaveta-h1-lg {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f6efe2;
+  margin: 10px 0 6px;
+}
+
+.gaveta-h2 {
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #f6efe2;
+  margin: 0;
+}
+
+.gaveta-gold {
+  color: #e2b85b;
+}
+
+.gaveta-subtitulo {
+  font-size: 1rem;
+  color: #d8cfae;
+  margin: 0 0 6px;
+}
+
+.gaveta-ref {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #e2b85b;
+  margin: 0 0 12px;
+}
+
+.gaveta-mesa {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #f6efe2;
+  margin: 8px 0 0;
+}
+
+.gaveta-read-text {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #f6efe2;
+  margin: 0;
+}
+
+.gaveta-quote {
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: #f1d48a;
+  margin: 8px 0;
+  padding-left: 12px;
+  border-left: 2px solid rgba(212, 169, 77, 0.55);
+}
+
+.gaveta-muted {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #b7c2d6;
+  margin: 0;
+}
+
+.gaveta-soft-note {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #b7c2d6;
+  text-align: center;
+  margin: 0;
+}
+
+.gaveta-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(212, 169, 77, 0.16);
+  border: 1px solid rgba(212, 169, 77, 0.35);
+  color: #f1d48a;
+}
+
+.gaveta-done-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(74, 222, 128, 0.14);
+  border: 1px solid rgba(74, 222, 128, 0.4);
+  color: #86efac;
+  margin: 0 0 8px;
+}
+
+.gaveta-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.gaveta-btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gaveta-btn-row > button,
+.gaveta-btn-row > a {
+  flex: 1 1 140px;
+}
+
+.gaveta-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #d4a94d 0%, #f1d48a 52%, #c99733 100%);
+  color: #111a2e;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+
+.gaveta-btn-gold:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.gaveta-btn-sec {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(212, 169, 77, 0.45);
+  background: rgba(17, 26, 46, 0.9);
+  color: #f6efe2;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+
+.gaveta-btn-sec:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.gaveta-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: transparent;
+  color: #b7c2d6;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gaveta-link-btn,
+.gaveta-link-danger {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 2px;
+  border: none;
+  background: transparent;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.gaveta-link-btn {
+  color: #e2b85b;
+}
+
+.gaveta-link-danger {
+  color: #fca5a5;
+}
+
+.gaveta-link-inline {
+  color: #f1d48a;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.gaveta-actions-inline,
+.gaveta-confirm-inline {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.gaveta-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gaveta-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #f1d48a;
+}
+
+.gaveta-input,
+.gaveta-textarea {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 169, 77, 0.35);
+  background: #0d1424;
+  color: #f6efe2;
+  font-family: var(--sans);
+  font-size: 1rem;
+  padding: 13px 14px;
+  box-sizing: border-box;
+}
+
+.gaveta-input-code {
+  font-size: 1.5rem;
+  letter-spacing: 0.3em;
+  text-align: center;
+  font-weight: 700;
+}
+
+.gaveta-textarea {
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.gaveta-counter {
+  font-size: 0.8125rem;
+  color: #b7c2d6;
+  text-align: right;
+  margin: -4px 0 0;
+}
+
+.gaveta-erro {
+  font-size: 0.9rem;
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 0;
+}
+
+.gaveta-info,
+.gaveta-status-msg {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: #f1d48a;
+  background: rgba(212, 169, 77, 0.12);
+  border: 1px solid rgba(212, 169, 77, 0.35);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 0;
+}
+
+.gaveta-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #e7decb;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.gaveta-list-reset {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gaveta-acc {
+  padding: 0;
+  overflow: hidden;
+}
+
+.gaveta-acc-btn {
+  width: 100%;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  background: transparent;
+  border: none;
+  color: #f6efe2;
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gaveta-enc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gaveta-enc-item {
+  border-top: 1px solid rgba(212, 169, 77, 0.14);
+  padding-top: 8px;
+}
+
+.gaveta-enc-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 12px;
+  padding: 8px;
+  background: rgba(17, 26, 46, 0.55);
+}
+
+.gaveta-enc-locked {
+  display: block;
+  padding: 8px;
+  opacity: 0.72;
+}
+
+.gaveta-enc-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gaveta-enc-num {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(212, 169, 77, 0.14);
+  border: 1px solid rgba(212, 169, 77, 0.35);
+  color: #f1d48a;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.gaveta-enc-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.gaveta-enc-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f6efe2;
+}
+
+.gaveta-enc-ref {
+  font-size: 0.8125rem;
+  color: #b7c2d6;
+}
+
+.gaveta-enc-state {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.gaveta-state-done {
+  color: #86efac;
+  font-size: 1rem;
+}
+
+.gaveta-state-next {
+  color: #111a2e;
+  background: #e2b85b;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.gaveta-state-lock {
+  color: #b7c2d6;
+}
+
+.gaveta-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gaveta-stat-num {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #e2b85b;
+  margin: 6px 0 0;
+}
+
+.gaveta-ciclo-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gaveta-ciclo-row.dimmed {
+  opacity: 0.68;
+}
+
+.gaveta-ciclo-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.875rem;
+}
+
+.gaveta-bar-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #0d1424;
+  overflow: hidden;
+}
+
+.gaveta-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c99733 0%, #f1d48a 100%);
+  transition: width 0.25s ease;
+}
+
+.gaveta-recent-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gaveta-recent-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(212, 169, 77, 0.14);
+  font-size: 0.9375rem;
+}
+
+.gaveta-recent-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.gaveta-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.gaveta-tab {
+  min-height: 44px;
+  padding: 10px 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 169, 77, 0.3);
+  background: #1a2540;
+  color: #b7c2d6;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gaveta-tab.active {
+  background: linear-gradient(135deg, #d4a94d 0%, #f1d48a 100%);
+  color: #111a2e;
+  border-color: transparent;
+}
+
+.gaveta-menu-list {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gaveta-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.gaveta-menu-item + .gaveta-menu-item {
+  border-top: 1px solid rgba(212, 169, 77, 0.14);
+}
+
+.gaveta-menu-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f6efe2;
+  margin: 0 0 2px;
+}
+
+.gaveta-menu-right {
+  flex-shrink: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #e2b85b;
+}
+
+.gaveta-timer-screen {
+  min-height: 100dvh;
+  background: #05070d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.gaveta-timer-card,
+.gaveta-timer-running {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.gaveta-timer-tip {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #b7c2d6;
+  margin: 0;
+}
+
+.gaveta-timer-step {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #e2b85b;
+  margin: 0;
+}
+
+.gaveta-ring-wrap {
+  position: relative;
+  width: 220px;
+  height: 220px;
+}
+
+.gaveta-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.gaveta-ring-bg {
+  fill: none;
+  stroke: rgba(212, 169, 77, 0.18);
+  stroke-width: 10;
+}
+
+.gaveta-ring-fg {
+  fill: none;
+  stroke: #e2b85b;
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.25s linear;
+}
+
+.gaveta-ring-time {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-size: 2.375rem;
+  font-weight: 700;
+  color: #f6efe2;
+  font-variant-numeric: tabular-nums;
+}
+
+.gaveta-timer-text {
+  width: 100%;
+  text-align: left;
+  background: #111a2e;
+  border: 1px solid rgba(212, 169, 77, 0.25);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.gaveta-timer-text p {
+  margin: 0;
+}
+
+.gaveta-confirm-box {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gaveta-install {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gaveta-install-title {
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #e2b85b;
+  margin: 0;
+}
+
+.gaveta-install-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gaveta-install-actions > button {
+  flex: 1 1 120px;
+}
+
+.gaveta-ios-arrow {
+  text-align: center;
+  font-size: 1.5rem;
+  color: #e2b85b;
+  animation: gaveta-bounce 1.2s ease-in-out infinite;
+}
+
+@keyframes gaveta-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gaveta-ios-arrow {
+    animation: none;
+  }
+  .gaveta-bar-fill,
+  .gaveta-ring-fg,
+  .gaveta-nav-item {
+    transition: none;
+  }
+}

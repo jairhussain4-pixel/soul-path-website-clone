@@ -10,12 +10,29 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppRouteImport } from './routes/app'
 import { Route as PoliticaDePrivacidadeRouteImport } from './routes/politica-de-privacidade'
 import { Route as TermosDeUsoRouteImport } from './routes/termos-de-uso'
+import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as AppAtualizacoesRouteImport } from './routes/app.atualizacoes'
+import { Route as AppCaminhadaRouteImport } from './routes/app.caminhada'
+import { Route as AppConversasRouteImport } from './routes/app.conversas'
+import { Route as AppDiarioRouteImport } from './routes/app.diario'
+import { Route as AppEncontrosRouteImport } from './routes/app.encontros'
+import { Route as AppMaisRouteImport } from './routes/app.mais'
+import { Route as AppRaioXRouteImport } from './routes/app.raio-x'
+import { Route as AppLoginRouteImport } from './routes/app_.login'
+import { Route as AppEncontroNumeroRouteImport } from './routes/app.encontro.$numero'
+import { Route as AppTimerNumeroRouteImport } from './routes/app.timer.$numero'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PoliticaDePrivacidadeRoute = PoliticaDePrivacidadeRouteImport.update({
@@ -28,35 +45,172 @@ const TermosDeUsoRoute = TermosDeUsoRouteImport.update({
   path: '/termos-de-uso',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppIndexRoute = AppIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAtualizacoesRoute = AppAtualizacoesRouteImport.update({
+  id: '/atualizacoes',
+  path: '/atualizacoes',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCaminhadaRoute = AppCaminhadaRouteImport.update({
+  id: '/caminhada',
+  path: '/caminhada',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppConversasRoute = AppConversasRouteImport.update({
+  id: '/conversas',
+  path: '/conversas',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDiarioRoute = AppDiarioRouteImport.update({
+  id: '/diario',
+  path: '/diario',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppEncontrosRoute = AppEncontrosRouteImport.update({
+  id: '/encontros',
+  path: '/encontros',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppMaisRoute = AppMaisRouteImport.update({
+  id: '/mais',
+  path: '/mais',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRaioXRoute = AppRaioXRouteImport.update({
+  id: '/raio-x',
+  path: '/raio-x',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppLoginRoute = AppLoginRouteImport.update({
+  id: '/app_/login',
+  path: '/app/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppEncontroNumeroRoute = AppEncontroNumeroRouteImport.update({
+  id: '/encontro/$numero',
+  path: '/encontro/$numero',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTimerNumeroRoute = AppTimerNumeroRouteImport.update({
+  id: '/timer/$numero',
+  path: '/timer/$numero',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
   '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
   '/termos-de-uso': typeof TermosDeUsoRoute
+  '/app/atualizacoes': typeof AppAtualizacoesRoute
+  '/app/caminhada': typeof AppCaminhadaRoute
+  '/app/conversas': typeof AppConversasRoute
+  '/app/diario': typeof AppDiarioRoute
+  '/app/encontros': typeof AppEncontrosRoute
+  '/app/mais': typeof AppMaisRoute
+  '/app/raio-x': typeof AppRaioXRoute
+  '/app/login': typeof AppLoginRoute
+  '/app/': typeof AppIndexRoute
+  '/app/encontro/$numero': typeof AppEncontroNumeroRoute
+  '/app/timer/$numero': typeof AppTimerNumeroRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
   '/termos-de-uso': typeof TermosDeUsoRoute
+  '/app/atualizacoes': typeof AppAtualizacoesRoute
+  '/app/caminhada': typeof AppCaminhadaRoute
+  '/app/conversas': typeof AppConversasRoute
+  '/app/diario': typeof AppDiarioRoute
+  '/app/encontros': typeof AppEncontrosRoute
+  '/app/mais': typeof AppMaisRoute
+  '/app/raio-x': typeof AppRaioXRoute
+  '/app/login': typeof AppLoginRoute
+  '/app': typeof AppIndexRoute
+  '/app/encontro/$numero': typeof AppEncontroNumeroRoute
+  '/app/timer/$numero': typeof AppTimerNumeroRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
   '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
   '/termos-de-uso': typeof TermosDeUsoRoute
+  '/app/atualizacoes': typeof AppAtualizacoesRoute
+  '/app/caminhada': typeof AppCaminhadaRoute
+  '/app/conversas': typeof AppConversasRoute
+  '/app/diario': typeof AppDiarioRoute
+  '/app/encontros': typeof AppEncontrosRoute
+  '/app/mais': typeof AppMaisRoute
+  '/app/raio-x': typeof AppRaioXRoute
+  '/app_/login': typeof AppLoginRoute
+  '/app/': typeof AppIndexRoute
+  '/app/encontro/$numero': typeof AppEncontroNumeroRoute
+  '/app/timer/$numero': typeof AppTimerNumeroRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/politica-de-privacidade' | '/termos-de-uso'
+  fullPaths:
+    | '/'
+    | '/app'
+    | '/politica-de-privacidade'
+    | '/termos-de-uso'
+    | '/app/atualizacoes'
+    | '/app/caminhada'
+    | '/app/conversas'
+    | '/app/diario'
+    | '/app/encontros'
+    | '/app/mais'
+    | '/app/raio-x'
+    | '/app/login'
+    | '/app/'
+    | '/app/encontro/$numero'
+    | '/app/timer/$numero'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/politica-de-privacidade' | '/termos-de-uso'
-  id: '__root__' | '/' | '/politica-de-privacidade' | '/termos-de-uso'
+  to:
+    | '/'
+    | '/politica-de-privacidade'
+    | '/termos-de-uso'
+    | '/app/atualizacoes'
+    | '/app/caminhada'
+    | '/app/conversas'
+    | '/app/diario'
+    | '/app/encontros'
+    | '/app/mais'
+    | '/app/raio-x'
+    | '/app/login'
+    | '/app'
+    | '/app/encontro/$numero'
+    | '/app/timer/$numero'
+  id:
+    | '__root__'
+    | '/'
+    | '/app'
+    | '/politica-de-privacidade'
+    | '/termos-de-uso'
+    | '/app/atualizacoes'
+    | '/app/caminhada'
+    | '/app/conversas'
+    | '/app/diario'
+    | '/app/encontros'
+    | '/app/mais'
+    | '/app/raio-x'
+    | '/app_/login'
+    | '/app/'
+    | '/app/encontro/$numero'
+    | '/app/timer/$numero'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
   PoliticaDePrivacidadeRoute: typeof PoliticaDePrivacidadeRoute
   TermosDeUsoRoute: typeof TermosDeUsoRoute
+  AppLoginRoute: typeof AppLoginRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -66,6 +220,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/politica-de-privacidade': {
@@ -82,13 +243,120 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermosDeUsoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/': {
+      id: '/app/'
+      path: '/'
+      fullPath: '/app/'
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/atualizacoes': {
+      id: '/app/atualizacoes'
+      path: '/atualizacoes'
+      fullPath: '/app/atualizacoes'
+      preLoaderRoute: typeof AppAtualizacoesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/caminhada': {
+      id: '/app/caminhada'
+      path: '/caminhada'
+      fullPath: '/app/caminhada'
+      preLoaderRoute: typeof AppCaminhadaRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/conversas': {
+      id: '/app/conversas'
+      path: '/conversas'
+      fullPath: '/app/conversas'
+      preLoaderRoute: typeof AppConversasRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/diario': {
+      id: '/app/diario'
+      path: '/diario'
+      fullPath: '/app/diario'
+      preLoaderRoute: typeof AppDiarioRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/encontros': {
+      id: '/app/encontros'
+      path: '/encontros'
+      fullPath: '/app/encontros'
+      preLoaderRoute: typeof AppEncontrosRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/mais': {
+      id: '/app/mais'
+      path: '/mais'
+      fullPath: '/app/mais'
+      preLoaderRoute: typeof AppMaisRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/raio-x': {
+      id: '/app/raio-x'
+      path: '/raio-x'
+      fullPath: '/app/raio-x'
+      preLoaderRoute: typeof AppRaioXRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app_/login': {
+      id: '/app_/login'
+      path: '/app/login'
+      fullPath: '/app/login'
+      preLoaderRoute: typeof AppLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/encontro/$numero': {
+      id: '/app/encontro/$numero'
+      path: '/encontro/$numero'
+      fullPath: '/app/encontro/$numero'
+      preLoaderRoute: typeof AppEncontroNumeroRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/timer/$numero': {
+      id: '/app/timer/$numero'
+      path: '/timer/$numero'
+      fullPath: '/app/timer/$numero'
+      preLoaderRoute: typeof AppTimerNumeroRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
+interface AppRouteChildren {
+  AppAtualizacoesRoute: typeof AppAtualizacoesRoute
+  AppCaminhadaRoute: typeof AppCaminhadaRoute
+  AppConversasRoute: typeof AppConversasRoute
+  AppDiarioRoute: typeof AppDiarioRoute
+  AppEncontrosRoute: typeof AppEncontrosRoute
+  AppMaisRoute: typeof AppMaisRoute
+  AppRaioXRoute: typeof AppRaioXRoute
+  AppIndexRoute: typeof AppIndexRoute
+  AppEncontroNumeroRoute: typeof AppEncontroNumeroRoute
+  AppTimerNumeroRoute: typeof AppTimerNumeroRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppAtualizacoesRoute: AppAtualizacoesRoute,
+  AppCaminhadaRoute: AppCaminhadaRoute,
+  AppConversasRoute: AppConversasRoute,
+  AppDiarioRoute: AppDiarioRoute,
+  AppEncontrosRoute: AppEncontrosRoute,
+  AppMaisRoute: AppMaisRoute,
+  AppRaioXRoute: AppRaioXRoute,
+  AppIndexRoute: AppIndexRoute,
+  AppEncontroNumeroRoute: AppEncontroNumeroRoute,
+  AppTimerNumeroRoute: AppTimerNumeroRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppRoute: AppRouteWithChildren,
   PoliticaDePrivacidadeRoute: PoliticaDePrivacidadeRoute,
   TermosDeUsoRoute: TermosDeUsoRoute,
+  AppLoginRoute: AppLoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
