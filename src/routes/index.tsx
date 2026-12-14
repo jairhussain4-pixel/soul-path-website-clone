@@ -660,28 +660,51 @@ function Index() {
               </p>
               <ul className="chk cards">
                 <li>
-                  <strong>Como montar a sua gaveta:</strong> onde deixar o celular, o carregador e
-                  um despertador comum, para a noite funcionar
+                  <strong>A primeira noite, pronta</strong>: o Encontro 1 roteirizado minuto a minuto,
+                  com <strong>as palavras exatas para começar</strong>, mesmo que você nunca tenha
+                  orado em voz alta
                 </li>
                 <li>
-                  <strong>O encontro-modelo, passo a passo:</strong> o Encontro 1 explicado, com o
-                  que fazer e o que dizer
+                  <strong>A gaveta que funciona de verdade</strong>: onde deixar o celular, como
+                  trocar o alarme do telefone por <strong>um despertador comum</strong> e{" "}
+                  <strong>o que fazer nos primeiros 3 dias</strong>, quando a mão procura a tela
                 </li>
                 <li>
-                  <strong>Sozinho, a dois ou em família:</strong> 3 formas de conduzir o mesmo
-                  encontro
+                  <strong>Mapa das 52 semanas</strong>: para cada encontro,{" "}
+                  <strong>um objeto para colocar na mesa</strong> (bacia e toalha, rede, pão,
+                  lanterna) e <strong>a pergunta que abre a conversa</strong>
                 </li>
                 <li>
-                  <strong>Quando a noite não sai como planejado:</strong> cansaço, visita em casa,
-                  viagem, semana em branco. O que fazer sem culpa
+                  <strong>Os 5 passos do encontro explicados</strong>: a cena, o versículo-chave, a
+                  pergunta, a oração e a gaveta, com <strong>erros comuns</strong> e{" "}
+                  <strong>falas prontas</strong> para começar
                 </li>
                 <li>
-                  <strong>O encontro certo para a hora certa:</strong> qual escolher quando a semana
-                  foi pesada, quando houve discussão ou quando a pessoa está cansada
+                  <strong>&quot;O encontro certo para a hora certa&quot;</strong>: qual usar quando
+                  a semana foi pesada, <strong>depois de uma discussão</strong>, com culpa, cansado
+                  ou com problema de dinheiro
                 </li>
                 <li>
-                  <strong>Mapa das 52 semanas:</strong> um objeto simples para colocar na mesa em
-                  cada encontro (bacia, rede, pão, lanterna...)
+                  <strong>3 formas de usar</strong>: <strong>sozinho</strong>,{" "}
+                  <strong>a dois com a esposa</strong> ou{" "}
+                  <strong>em família com os filhos</strong>, e o que muda em cada uma
+                </li>
+                <li>
+                  <strong>Quando a noite não sai como planejado</strong>: cansaço, visita em casa,
+                  viagem, semana em branco. <strong>Como retomar sem culpa</strong>
+                </li>
+                <li>
+                  <strong>O Pacto da Gaveta</strong>: <strong>7 combinados simples</strong> para ler
+                  e assinar no primeiro encontro
+                </li>
+                <li>
+                  <strong>Quando o celular chama de volta</strong>: o que fazer com{" "}
+                  <strong>a notificação &quot;urgente&quot;</strong>, o trabalho que invade a noite e
+                  a vontade de &quot;só dar uma olhada&quot;
+                </li>
+                <li>
+                  <strong>Fichas para imprimir</strong>: a ficha do encontro e{" "}
+                  <strong>um marcador para acompanhar as 52 semanas</strong>
                 </li>
               </ul>
               <PlanAnchorCta label="QUERO MEUS 52 ENCONTROS" />
